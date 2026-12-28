@@ -1,0 +1,30 @@
+{
+  "name": "Salman — Learn Persian & Arabic",
+  "short_name": "Salman",
+  "description": "Offline-ready interactive Persian (Farsi) and Modern Standard Arabic learning PWA with native audio, guided handwriting, dialogues, and Leitner flashcards.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#0d9488",
+  "lang": "en",
+  "categories": [
+    "education",
+    "languages"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1042 @@
+{
+  "version": "1.0.0",
+  "total": 148,
+  "items": [
+    {
+      "id": "fa_l_01",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_01.mp3",
+      "text": "اَلِف"
+    },
+    {
+      "id": "fa_l_02",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_02.mp3",
+      "text": "بِ"
+    },
+    {
+      "id": "fa_l_03",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_03.mp3",
+      "text": "پِ"
+    },
+    {
+      "id": "fa_l_04",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_04.mp3",
+      "text": "تِ"
+    },
+    {
+      "id": "fa_l_05",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_05.mp3",
+      "text": "ثِ"
+    },
+    {
+      "id": "fa_l_06",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_06.mp3",
+      "text": "جیم"
+    },
+    {
+      "id": "fa_l_07",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_07.mp3",
+      "text": "چِ"
+    },
+    {
+      "id": "fa_l_08",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_08.mp3",
+      "text": "حِ جیمی"
+    },
+    {
+      "id": "fa_l_09",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_09.mp3",
+      "text": "خِ"
+    },
+    {
+      "id": "fa_l_10",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_10.mp3",
+      "text": "دال"
+    },
+    {
+      "id": "fa_l_11",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_11.mp3",
+      "text": "ذال"
+    },
+    {
+      "id": "fa_l_12",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_12.mp3",
+      "text": "رِ"
+    },
+    {
+      "id": "fa_l_13",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_13.mp3",
+      "text": "زِ"
+    },
+    {
+      "id": "fa_l_14",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_14.mp3",
+      "text": "ژِ"
+    },
+    {
+      "id": "fa_l_15",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_15.mp3",
+      "text": "سین"
+    },
+    {
+      "id": "fa_l_16",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_16.mp3",
+      "text": "شین"
+    },
+    {
+      "id": "fa_l_17",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_17.mp3",
+      "text": "صاد"
+    },
+    {
+      "id": "fa_l_18",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_18.mp3",
+      "text": "ضاد"
+    },
+    {
+      "id": "fa_l_19",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_19.mp3",
+      "text": "طا"
+    },
+    {
+      "id": "fa_l_20",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_20.mp3",
+      "text": "ظا"
+    },
+    {
+      "id": "fa_l_21",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_21.mp3",
+      "text": "عِین"
+    },
+    {
+      "id": "fa_l_22",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_22.mp3",
+      "text": "غِین"
+    },
+    {
+      "id": "fa_l_23",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_23.mp3",
+      "text": "فِ"
+    },
+    {
+      "id": "fa_l_24",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_24.mp3",
+      "text": "قاف"
+    },
+    {
+      "id": "fa_l_25",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_25.mp3",
+      "text": "کاف"
+    },
+    {
+      "id": "fa_l_26",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_26.mp3",
+      "text": "گاف"
+    },
+    {
+      "id": "fa_l_27",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_27.mp3",
+      "text": "لام"
+    },
+    {
+      "id": "fa_l_28",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_28.mp3",
+      "text": "میم"
+    },
+    {
+      "id": "fa_l_29",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_29.mp3",
+      "text": "نون"
+    },
+    {
+      "id": "fa_l_30",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_30.mp3",
+      "text": "واو"
+    },
+    {
+      "id": "fa_l_31",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_31.mp3",
+      "text": "هِ دوچشم"
+    },
+    {
+      "id": "fa_l_32",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_l_32.mp3",
+      "text": "یِ"
+    },
+    {
+      "id": "fa_w_01",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_01.mp3",
+      "text": "سلام"
+    },
+    {
+      "id": "fa_w_02",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_02.mp3",
+      "text": "صبح بخیر"
+    },
+    {
+      "id": "fa_w_03",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_03.mp3",
+      "text": "خداحافظ"
+    },
+    {
+      "id": "fa_w_04",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_04.mp3",
+      "text": "ممنون"
+    },
+    {
+      "id": "fa_w_05",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_05.mp3",
+      "text": "خواهش می‌کنم"
+    },
+    {
+      "id": "fa_w_06",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_06.mp3",
+      "text": "ببخشید"
+    },
+    {
+      "id": "fa_w_07",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_07.mp3",
+      "text": "بله"
+    },
+    {
+      "id": "fa_w_08",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_08.mp3",
+      "text": "نه"
+    },
+    {
+      "id": "fa_w_09",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_09.mp3",
+      "text": "آب"
+    },
+    {
+      "id": "fa_w_10",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_10.mp3",
+      "text": "بابا"
+    },
+    {
+      "id": "fa_w_11",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_11.mp3",
+      "text": "مامان"
+    },
+    {
+      "id": "fa_w_12",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_12.mp3",
+      "text": "برادر"
+    },
+    {
+      "id": "fa_w_13",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_13.mp3",
+      "text": "خواهر"
+    },
+    {
+      "id": "fa_w_14",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_14.mp3",
+      "text": "دوست"
+    },
+    {
+      "id": "fa_w_15",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_15.mp3",
+      "text": "خانه"
+    },
+    {
+      "id": "fa_w_16",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_16.mp3",
+      "text": "کتاب"
+    },
+    {
+      "id": "fa_w_17",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_17.mp3",
+      "text": "نان"
+    },
+    {
+      "id": "fa_w_18",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_18.mp3",
+      "text": "چای"
+    },
+    {
+      "id": "fa_w_19",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_19.mp3",
+      "text": "قهوه"
+    },
+    {
+      "id": "fa_w_20",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_20.mp3",
+      "text": "شیر"
+    },
+    {
+      "id": "fa_w_21",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_21.mp3",
+      "text": "سیب"
+    },
+    {
+      "id": "fa_w_22",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_22.mp3",
+      "text": "برنج"
+    },
+    {
+      "id": "fa_w_23",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_23.mp3",
+      "text": "خوشمزه"
+    },
+    {
+      "id": "fa_w_24",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_24.mp3",
+      "text": "لطفاً"
+    },
+    {
+      "id": "fa_w_25",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_25.mp3",
+      "text": "یک"
+    },
+    {
+      "id": "fa_w_26",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_26.mp3",
+      "text": "دو"
+    },
+    {
+      "id": "fa_w_27",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_27.mp3",
+      "text": "سه"
+    },
+    {
+      "id": "fa_w_28",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_28.mp3",
+      "text": "چهار"
+    },
+    {
+      "id": "fa_w_29",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_29.mp3",
+      "text": "پنج"
+    },
+    {
+      "id": "fa_w_30",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_30.mp3",
+      "text": "خوبم"
+    },
+    {
+      "id": "fa_w_31",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_31.mp3",
+      "text": "حال شما چطوره؟"
+    },
+    {
+      "id": "fa_w_32",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_w_32.mp3",
+      "text": "اسم من سلمان است"
+    },
+    {
+      "id": "fa_d_1_1",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_1_1.mp3",
+      "text": "سلام! یک چای و یک نان لطفاً."
+    },
+    {
+      "id": "fa_d_1_2",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_1_2.mp3",
+      "text": "بله، بفرمایید! آب هم می‌خواهید؟"
+    },
+    {
+      "id": "fa_d_1_3",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_1_3.mp3",
+      "text": "بله لطفاً. این چای خیلی خوشمزه است!"
+    },
+    {
+      "id": "fa_d_1_4",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_1_4.mp3",
+      "text": "نوش جان! خواهش می‌کنم."
+    },
+    {
+      "id": "fa_d_2_1",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_2_1.mp3",
+      "text": "صبح بخیر! حال شما چطوره؟"
+    },
+    {
+      "id": "fa_d_2_2",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_2_2.mp3",
+      "text": "ممنون، من خوبم! اسم شما چیه؟"
+    },
+    {
+      "id": "fa_d_2_3",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_2_3.mp3",
+      "text": "اسم من سلمان است. خوشوقتم!"
+    },
+    {
+      "id": "fa_d_2_4",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_2_4.mp3",
+      "text": "من هم خوشوقتم، دوست من! خداحافظ."
+    },
+    {
+      "id": "fa_d_3_1",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_3_1.mp3",
+      "text": "سلام سلمان! بابا و خواهرت کجا هستند؟"
+    },
+    {
+      "id": "fa_d_3_2",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_3_2.mp3",
+      "text": "آن‌ها در خانه هستند و کتاب می‌خوانند."
+    },
+    {
+      "id": "fa_d_3_3",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_3_3.mp3",
+      "text": "سیب و شیر روی میز است."
+    },
+    {
+      "id": "fa_d_3_4",
+      "lang": "fa",
+      "voice": "fa-IR-DilaraNeural",
+      "file": "audio/fa/fa_d_3_4.mp3",
+      "text": "ممنون مامان!"
+    },
+    {
+      "id": "ar_l_01",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_01.mp3",
+      "text": "أَلِف"
+    },
+    {
+      "id": "ar_l_02",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_02.mp3",
+      "text": "بَاء"
+    },
+    {
+      "id": "ar_l_03",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_03.mp3",
+      "text": "تَاء"
+    },
+    {
+      "id": "ar_l_04",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_04.mp3",
+      "text": "ثَاء"
+    },
+    {
+      "id": "ar_l_05",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_05.mp3",
+      "text": "جِيم"
+    },
+    {
+      "id": "ar_l_06",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_06.mp3",
+      "text": "حَاء"
+    },
+    {
+      "id": "ar_l_07",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_07.mp3",
+      "text": "خَاء"
+    },
+    {
+      "id": "ar_l_08",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_08.mp3",
+      "text": "دَال"
+    },
+    {
+      "id": "ar_l_09",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_09.mp3",
+      "text": "ذَال"
+    },
+    {
+      "id": "ar_l_10",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_10.mp3",
+      "text": "رَاء"
+    },
+    {
+      "id": "ar_l_11",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_11.mp3",
+      "text": "زَاي"
+    },
+    {
+      "id": "ar_l_12",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_12.mp3",
+      "text": "سِين"
+    },
+    {
+      "id": "ar_l_13",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_13.mp3",
+      "text": "شِين"
+    },
+    {
+      "id": "ar_l_14",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_14.mp3",
+      "text": "صَاد"
+    },
+    {
+      "id": "ar_l_15",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_15.mp3",
+      "text": "ضَاد"
+    },
+    {
+      "id": "ar_l_16",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_16.mp3",
+      "text": "طَاء"
+    },
+    {
+      "id": "ar_l_17",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_17.mp3",
+      "text": "ظَاء"
+    },
+    {
+      "id": "ar_l_18",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_18.mp3",
+      "text": "عَيْن"
+    },
+    {
+      "id": "ar_l_19",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_19.mp3",
+      "text": "غَيْن"
+    },
+    {
+      "id": "ar_l_20",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_20.mp3",
+      "text": "فَاء"
+    },
+    {
+      "id": "ar_l_21",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_21.mp3",
+      "text": "قَاف"
+    },
+    {
+      "id": "ar_l_22",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_22.mp3",
+      "text": "كَاف"
+    },
+    {
+      "id": "ar_l_23",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_23.mp3",
+      "text": "لَام"
+    },
+    {
+      "id": "ar_l_24",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_24.mp3",
+      "text": "مِيم"
+    },
+    {
+      "id": "ar_l_25",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_25.mp3",
+      "text": "نُون"
+    },
+    {
+      "id": "ar_l_26",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_26.mp3",
+      "text": "هَاء"
+    },
+    {
+      "id": "ar_l_27",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_27.mp3",
+      "text": "وَاو"
+    },
+    {
+      "id": "ar_l_28",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_l_28.mp3",
+      "text": "يَاء"
+    },
+    {
+      "id": "ar_w_01",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_01.mp3",
+      "text": "السَّلَامُ عَلَيْكُمْ"
+    },
+    {
+      "id": "ar_w_02",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_02.mp3",
+      "text": "مَرْحَبًا"
+    },
+    {
+      "id": "ar_w_03",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_03.mp3",
+      "text": "صَبَاحُ الْخَيْرِ"
+    },
+    {
+      "id": "ar_w_04",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_04.mp3",
+      "text": "مَعَ السَّلَامَةِ"
+    },
+    {
+      "id": "ar_w_05",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_05.mp3",
+      "text": "شُكْرًا"
+    },
+    {
+      "id": "ar_w_06",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_06.mp3",
+      "text": "عَفْوًا"
+    },
+    {
+      "id": "ar_w_07",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_07.mp3",
+      "text": "نَعَمْ"
+    },
+    {
+      "id": "ar_w_08",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_08.mp3",
+      "text": "لَا"
+    },
+    {
+      "id": "ar_w_09",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_09.mp3",
+      "text": "مَاءٌ"
+    },
+    {
+      "id": "ar_w_10",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_10.mp3",
+      "text": "أَبٌ"
+    },
+    {
+      "id": "ar_w_11",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_11.mp3",
+      "text": "أُمٌّ"
+    },
+    {
+      "id": "ar_w_12",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_12.mp3",
+      "text": "أَخٌ"
+    },
+    {
+      "id": "ar_w_13",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_13.mp3",
+      "text": "أُخْتٌ"
+    },
+    {
+      "id": "ar_w_14",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_14.mp3",
+      "text": "صَدِيقٌ"
+    },
+    {
+      "id": "ar_w_15",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_15.mp3",
+      "text": "بَيْتٌ"
+    },
+    {
+      "id": "ar_w_16",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_16.mp3",
+      "text": "كِتَابٌ"
+    },
+    {
+      "id": "ar_w_17",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_17.mp3",
+      "text": "خُبْزٌ"
+    },
+    {
+      "id": "ar_w_18",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_18.mp3",
+      "text": "شَايٌ"
+    },
+    {
+      "id": "ar_w_19",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_19.mp3",
+      "text": "قَهْوَةٌ"
+    },
+    {
+      "id": "ar_w_20",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_20.mp3",
+      "text": "حَلِيبٌ"
+    },
+    {
+      "id": "ar_w_21",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_21.mp3",
+      "text": "تُفَّاحَةٌ"
+    },
+    {
+      "id": "ar_w_22",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_22.mp3",
+      "text": "أُرْزٌ"
+    },
+    {
+      "id": "ar_w_23",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_23.mp3",
+      "text": "لَذِيذٌ"
+    },
+    {
+      "id": "ar_w_24",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_24.mp3",
+      "text": "مِنْ فَضْلِكَ"
+    },
+    {
+      "id": "ar_w_25",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_25.mp3",
+      "text": "وَاحِدٌ"
+    },
+    {
+      "id": "ar_w_26",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_26.mp3",
+      "text": "اِثْنَانِ"
+    },
+    {
+      "id": "ar_w_27",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_27.mp3",
+      "text": "ثَلَاثَةٌ"
+    },
+    {
+      "id": "ar_w_28",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_28.mp3",
+      "text": "أَرْبَعَةٌ"
+    },
+    {
+      "id": "ar_w_29",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_29.mp3",
+      "text": "خَمْسَةٌ"
+    },
+    {
+      "id": "ar_w_30",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_30.mp3",
+      "text": "أَنَا بِخَيْرٍ"
+    },
+    {
+      "id": "ar_w_31",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_31.mp3",
+      "text": "كَيْفَ حَالُكَ؟"
+    },
+    {
+      "id": "ar_w_32",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_w_32.mp3",
+      "text": "اِسْمِي سَلْمَانُ"
+    },
+    {
+      "id": "ar_d_1_1",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_1_1.mp3",
+      "text": "السَّلَامُ عَلَيْكُمْ! قَهْوَةً وَمَاءً مِنْ فَضْلِكَ."
+    },
+    {
+      "id": "ar_d_1_2",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_1_2.mp3",
+      "text": "وَعَلَيْكُمُ السَّلَامُ! هَلْ تُرِيدُ شَايًا أَيْضًا؟"
+    },
+    {
+      "id": "ar_d_1_3",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_1_3.mp3",
+      "text": "لَا، شُكْرًا. الْقَهْوَةُ لَذِيذَةٌ جِدًّا!"
+    },
+    {
+      "id": "ar_d_1_4",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_1_4.mp3",
+      "text": "عَفْوًا! بِالصِّحَّةِ وَالْعَافِيَةِ."
+    },
+    {
+      "id": "ar_d_2_1",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_2_1.mp3",
+      "text": "صَبَاحُ الْخَيْرِ! كَيْفَ حَالُكَ؟"
+    },
+    {
+      "id": "ar_d_2_2",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_2_2.mp3",
+      "text": "أَنَا بِخَيْرٍ، شُكْرًا! مَا اسْمُكَ؟"
+    },
+    {
+      "id": "ar_d_2_3",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_2_3.mp3",
+      "text": "اِسْمِي سَلْمَانُ. تَشَرَّفْنَا!"
+    },
+    {
+      "id": "ar_d_2_4",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_2_4.mp3",
+      "text": "مَعَ السَّلَامَةِ يَا صَدِيقِي!"
+    },
+    {
+      "id": "ar_d_3_1",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_3_1.mp3",
+      "text": "مَرْحَبًا يَا سَلْمَانُ! أَيْنَ أَبُوكَ وَأُخْتُكَ؟"
+    },
+    {
+      "id": "ar_d_3_2",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_3_2.mp3",
+      "text": "هُمَا فِي الْبَيْتِ يَقْرَآنِ كِتَابًا."
+    },
+    {
+      "id": "ar_d_3_3",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_3_3.mp3",
+      "text": "الْخُبْزُ وَالْحَلِيبُ عَلَى الطَّاوِلَةِ."
+    },
+    {
+      "id": "ar_d_3_4",
+      "lang": "ar",
+      "voice": "ar-SA-ZariyahNeural",
+      "file": "audio/ar/ar_d_3_4.mp3",
+      "text": "شُكْرًا يَا أُمِّي!"
+    }
+  ]
+}

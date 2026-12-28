@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Salman (سلمان) — Learn Persian & Arabic</title>
+<meta name="theme-color" content="#0d9488" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Salman" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+<style>
+:root{
+  --bg:#f4f7f6;--surface:#ffffff;--surface2:#eef4f3;--border:#dce7e4;
+  --text:#0f172a;--muted:#64748b;--primary:#0d9488;--primary-dark:#0f766e;--primary-light:#ccfbf1;
+  --gold:#f59e0b;--gold-dark:#d97706;--rose:#e11d48;--emerald:#10b981;--indigo:#4f46e5;
+  --shadow:0 8px 24px rgba(15,23,42,.07);--radius:20px;
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-rtl:"Vazirmatn","Tahoma","Segoe UI","Noto Naskh Arabic",Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0b1315;--surface:#121f22;--surface2:#182a2e;--border:#233b40;
+  --text:#f1f5f9;--muted:#94a3b8;--primary:#14b8a6;--primary-dark:#0d9488;--primary-light:#134e4a;
+  --shadow:0 10px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);min-height:100vh;overflow-x:hidden;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+.rtl{direction:rtl;font-family:var(--font-rtl);line-height:1.55;}
+.hidden{display:none!important;}
+
+/* Girih subtle background header accent */
+.girih-bg{
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(245,158,11,.14) 0, transparent 42%),
+    radial-gradient(circle at 85% 30%, rgba(20,184,166,.18) 0, transparent 48%),
+    linear-gradient(135deg, var(--primary) 0%, #0f5f5a 100%);
+}
+
+/* App Shell — Dual Layout (Mobile + Desktop Sidebar) */
+.app-shell{display:flex;min-height:100vh;max-width:1360px;margin:0 auto;}
+.sidebar{
+  width:248px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);
+  padding:20px 14px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;
+}
+.brand-row{display:flex;align-items:center;gap:12px;padding:6px 10px 16px;border-bottom:1px solid var(--border);margin-bottom:8px;}
+.brand-title{font-weight:800;font-size:20px;letter-spacing:-.3px;}
+.brand-sub{font-size:12px;color:var(--muted);}
+.nav-btn{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;
+  font-weight:700;font-size:15px;color:var(--muted);transition:.18s;text-align:left;width:100%;
+}
+.nav-btn:hover{background:var(--surface2);color:var(--text);}
+.nav-btn.active{background:var(--primary-light);color:var(--primary-dark);}
+[data-theme="dark"] .nav-btn.active{color:#5eead4;}
+.nav-btn .ico{font-size:20px;width:26px;text-align:center;}
+
+.main-col{flex:1;display:flex;flex-direction:column;min-width:0;padding-bottom:88px;}
+.topbar{
+  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+[data-theme="dark"] .topbar{background:rgba(18,31,34,.88);}
+.lang-pill{
+  display:flex;align-items:center;gap:6px;background:var(--surface2);border:1.5px solid var(--border);
+  padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;transition:.15s;
+}
+.lang-pill:hover{border-color:var(--primary);}
+.stat-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.stat-pill{
+  display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+  background:var(--surface2);font-weight:800;font-size:13px;border:1px solid var(--border);
+}
+.pill-toggle{cursor:pointer;}
+.pill-toggle.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+.install-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  background:linear-gradient(135deg,#0d9488,#059669);color:#fff;font-weight:800;font-size:12.5px;
+  box-shadow:0 4px 12px rgba(13,148,136,.32);transition:.15s;
+}
+.install-chip:active{transform:scale(.96);}
+
+.stage-wrap{display:flex;gap:24px;padding:20px 22px;max-width:1060px;width:100%;margin:0 auto;}
+.stage{flex:1;min-width:0;}
+.right-rail{width:280px;flex-shrink:0;display:flex;flex-direction:column;gap:16px;}
+
+/* Mobile Bottom Nav */
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:var(--surface);border-top:1px solid var(--border);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;
+}
+.bnav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:12px;
+  font-size:11px;font-weight:700;color:var(--muted);min-width:58px;
+}
+.bnav-btn .ico{font-size:21px;}
+.bnav-btn.active{color:var(--primary);background:var(--primary-light);}
+[data-theme="dark"] .bnav-btn.active{color:#5eead4;}
+
+@media(max-width:1080px){.right-rail{display:none;}}
+@media(max-width:820px){
+  .sidebar{display:none;}
+  .bottom-nav{display:flex;}
+  .stage-wrap{padding:14px 12px;}
+  .topbar{padding:9px 12px;}
+}
+
+/* Cards & Buttons */
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);}
+.btn-3d{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:16px;font-weight:800;font-size:15px;
+  background:var(--primary);color:#fff;box-shadow:0 4px 0 var(--primary-dark);transition:.12s;
+}
+.btn-3d:active{transform:translateY(3px);box-shadow:0 1px 0 var(--primary-dark);}
+.btn-3d.gold{background:var(--gold);box-shadow:0 4px 0 var(--gold-dark);color:#fff;}
+.btn-3d.rose{background:var(--rose);box-shadow:0 4px 0 #be123c;color:#fff;}
+.btn-3d.ghost{background:var(--surface2);color:var(--text);box-shadow:0 3px 0 var(--border);border:1px solid var(--border);}
+.btn-sm{padding:8px 13px;font-size:13px;border-radius:12px;}
+
+/* Audio Speaker Button */
+.spk-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  width:42px;height:42px;border-radius:14px;background:var(--primary-light);color:var(--primary-dark);
+  font-size:19px;font-weight:800;transition:.15s;flex-shrink:0;border:1.5px solid rgba(13,148,136,.22);
+}
+[data-theme="dark"] .spk-btn{color:#5eead4;}
+.spk-btn:hover{transform:scale(1.05);}
+.spk-btn.playing{background:var(--primary);color:#fff;animation:pulseAudio .65s infinite alternate;}
+.spk-btn.slow{width:auto;padding:0 11px;font-size:15px;background:#fef3c7;color:#b45309;border-color:#fde68a;}
+[data-theme="dark"] .spk-btn.slow{background:#451a03;color:#fcd34d;border-color:#78350f;}
+@keyframes pulseAudio{from{transform:scale(1);}to{transform:scale(1.1);box-shadow:0 0 0 6px rgba(13,148,136,.22);}}
+
+/* Salman Mascot Blink */
+.mascot-eye{transform-origin:center;animation:blink 4.5s infinite;}
+@keyframes blink{0%,92%,100%{transform:scaleY(1);}96%{transform:scaleY(.1);}}
+
+/* Learn Path */
+.unit-banner{
+  border-radius:22px;padding:18px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);margin-bottom:18px;position:relative;overflow:hidden;
+}
+.unit-banner h2{margin:0 0 4px;font-size:19px;}
+.unit-banner p{margin:0;font-size:13.5px;opacity:.92;}
+.guide-btn{
+  background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);color:#fff;
+  padding:8px 14px;border-radius:13px;font-weight:800;font-size:13px;white-space:nowrap;
+}
+.path-nodes{display:flex;flex-direction:column;align-items:center;gap:22px;padding:8px 0 32px;position:relative;}
+.node-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .2s;}
+.node-btn{
+  width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:900;color:#fff;position:relative;
+  box-shadow:0 7px 0 rgba(0,0,0,.22);transition:.15s;
+}
+.node-btn:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.22);}
+.node-btn.locked{background:#cbd5e1!important;color:#64748b;box-shadow:0 6px 0 #94a3b8;}
+[data-theme="dark"] .node-btn.locked{background:#293a3f!important;color:#64748b;box-shadow:0 6px 0 #182529;}
+.node-btn.done::after{
+  content:"✓";position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;
+  background:var(--gold);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--surface);
+}
+.node-lbl{font-weight:800;font-size:13px;color:var(--text);text-align:center;max-width:150px;}
+
+/* Dialogues */
+.dlg-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;}
+.dlg-tab{
+  padding:10px 14px;border-radius:14px;background:var(--surface);border:1.5px solid var(--border);
+  font-weight:800;font-size:13.5px;white-space:nowrap;display:flex;align-items:center;gap:6px;
+}
+.dlg-tab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.chat-list{display:flex;flex-direction:column;gap:14px;}
+.chat-row{display:flex;gap:10px;align-items:flex-end;}
+.chat-row.B{flex-direction:row-reverse;}
+.chat-avatar{
+  width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:16px;flex-shrink:0;background:var(--primary-light);color:var(--primary-dark);
+}
+.chat-row.B .chat-avatar{background:#fef3c7;color:#b45309;}
+.chat-bubble{
+  flex:1;max-width:560px;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);
+}
+.chat-row.B .chat-bubble{background:var(--surface2);}
+.chat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;}
+.chat-name{font-size:12px;font-weight:800;color:var(--muted);}
+.chat-native{font-size:21px;font-weight:700;margin:4px 0;}
+.chat-tr{font-size:13px;color:var(--primary);font-weight:700;}
+.chat-mean{font-size:13.5px;color:var(--muted);margin-top:4px;padding-top:6px;border-top:1px dashed var(--border);}
+
+/* Write / Calligraphy Studio */
+.write-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start;}
+@media(max-width:740px){.write-layout{grid-template-columns:1fr;}}
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;direction:rtl;}
+.l-tile{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:8px 4px;
+  text-align:center;transition:.14s;position:relative;
+}
+.l-tile:hover{border-color:var(--primary);}
+.l-tile.active{background:var(--primary);color:#fff;border-color:var(--primary);transform:scale(1.04);}
+.l-tile.mastered::after{content:"★";position:absolute;top:2px;left:4px;font-size:10px;color:var(--gold);}
+.l-tile .ch{font-size:24px;font-weight:800;font-family:var(--font-rtl);line-height:1.2;}
+.l-tile .sd{font-size:10.5px;opacity:.8;font-weight:700;}
+.forms-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;direction:rtl;}
+.form-box{background:var(--surface2);border-radius:12px;padding:8px 4px;text-align:center;border:1px solid var(--border);}
+.form-box .fch{font-size:24px;font-weight:800;font-family:var(--font-rtl);}
+.form-box .flb{font-size:10.5px;color:var(--muted);font-weight:700;}
+.canvas-frame{
+  position:relative;width:100%;max-width:340px;aspect-ratio:1/1;margin:0 auto;
+  border-radius:22px;border:2.5px solid var(--border);background:var(--surface);overflow:hidden;
+  touch-action:none;box-shadow:inset 0 2px 10px rgba(0,0,0,.04);
+}
+.canvas-frame.ok{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.22);}
+.canvas-frame.err{border-color:var(--rose);animation:shake .36s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+#drawCanvas{width:100%;height:100%;display:block;cursor:crosshair;}
+.write-feedback{
+  margin-top:10px;padding:10px 14px;border-radius:14px;font-weight:800;font-size:13.5px;text-align:center;
+  background:var(--surface2);color:var(--muted);min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.write-feedback.ok{background:#d1fae5;color:#065f46;}
+.write-feedback.err{background:#ffe4e6;color:#9f1239;}
+[data-theme="dark"] .write-feedback.ok{background:#064e3b;color:#6ee7b7;}
+[data-theme="dark"] .write-feedback.err{background:#4c0519;color:#fda4af;}
+
+/* Practice / Leitner Flashcards */
+.box-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px;}
+.box-pill{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:10px 6px;
+  text-align:center;font-weight:800;font-size:12px;transition:.15s;
+}
+.box-pill.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark);}
+[data-theme="dark"] .box-pill.active{color:#5eead4;}
+.box-pill .cnt{font-size:19px;display:block;margin-top:2px;}
+.flip-scene{perspective:1000px;margin:0 auto 16px;max-width:460px;}
+.flip-card{
+  position:relative;width:100%;min-height:230px;transition:transform .52s cubic-bezier(.2,.8,.2,1);
+  transform-style:preserve-3d;cursor:pointer;
+}
+.flip-card.flipped{transform:rotateY(180deg);}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;background:var(--surface);
+  border:2px solid var(--border);border-radius:24px;padding:24px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;
+}
+.flip-back{transform:rotateY(180deg);background:var(--surface2);}
+.fc-word{font-size:38px;font-weight:800;}
+.fc-tr{font-size:16px;font-weight:700;color:var(--primary);}
+.fc-mean{font-size:24px;font-weight:800;}
+.rate-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:0 auto 20px;}
+
+/* Lesson Overlay */
+.overlay{
+  position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;
+  animation:fadeIn .18s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.lesson-head{
+  max-width:740px;width:100%;margin:0 auto;padding:16px 18px;display:flex;align-items:center;gap:14px;
+}
+.prog-track{flex:1;height:14px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1px solid var(--border);}
+.prog-fill{height:100%;background:linear-gradient(90deg,#14b8a6,#10b981);transition:width .3s;width:0%;}
+.lesson-body{flex:1;max-width:680px;width:100%;margin:0 auto;padding:12px 18px 24px;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:18px;}
+.q-prompt{font-size:14px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.q-card{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px;text-align:center;box-shadow:var(--shadow);}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:520px){.opt-grid{grid-template-columns:1fr;}}
+.opt-btn{
+  background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:16px 14px;
+  font-weight:800;font-size:17px;box-shadow:0 3px 0 var(--border);transition:.12s;text-align:center;
+}
+.opt-btn:hover{border-color:var(--primary);}
+.opt-btn.selected{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark);}
+.opt-btn.correct{border-color:var(--emerald);background:#d1fae5;color:#065f46;}
+.opt-btn.wrong{border-color:var(--rose);background:#ffe4e6;color:#9f1239;}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:54px;padding:12px;border-radius:16px;background:var(--surface2);border:1.5px dashed var(--border);}
+.chip{padding:9px 15px;border-radius:13px;background:var(--surface);border:1.5px solid var(--border);font-weight:800;font-size:17px;box-shadow:0 2px 0 var(--border);}
+.lesson-foot{
+  border-top:1.5px solid var(--border);background:var(--surface);padding:14px 18px calc(14px + env(safe-area-inset-bottom));
+}
+.lesson-foot-in{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.lesson-foot.ok{background:#d1fae5;border-color:#6ee7b7;color:#065f46;}
+.lesson-foot.err{background:#ffe4e6;border-color:#fda4af;color:#9f1239;}
+[data-theme="dark"] .lesson-foot.ok{background:#064e3b;color:#a7f3d0;}
+[data-theme="dark"] .lesson-foot.err{background:#4c0519;color:#fecdd3;}
+
+/* Modals */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.58);backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal-box{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:22px;
+  max-width:460px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.modal-box h3{margin:0 0 12px;font-size:20px;}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.choice-grid.two{grid-template-columns:repeat(2,1fr);}
+.choice-card{
+  border:2px solid var(--border);border-radius:16px;padding:12px 8px;text-align:center;font-weight:800;
+  background:var(--surface2);transition:.15s;
+}
+.choice-card.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark);}
+[data-theme="dark"] .choice-card.active{color:#5eead4;}
+
+/* Confetti Canvas */
+#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:200;}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app-shell">
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar">
+    <div class="brand-row">
+      <div id="brandMascot"></div>
+      <div>
+        <div class="brand-title">Salman <span class="rtl" style="font-size:17px;color:var(--primary)">سلمان</span></div>
+        <div class="brand-sub" data-i18n="tagline">Persian & Arabic PWA</div>
+      </div>
+    </div>
+    <button class="nav-btn active" data-tab="learn"><span class="ico">🗺️</span><span data-i18n="nav_learn">Learn</span></button>
+    <button class="nav-btn" data-tab="dialogues"><span class="ico">💬</span><span data-i18n="nav_dialogues">Dialogues</span></button>
+    <button class="nav-btn" data-tab="write"><span class="ico">✍️</span><span data-i18n="nav_write">Write</span></button>
+    <button class="nav-btn" data-tab="practice"><span class="ico">🧠</span><span data-i18n="nav_practice">Practice</span></button>
+    <button class="nav-btn" data-tab="profile"><span class="ico">👤</span><span data-i18n="nav_profile">Profile</span></button>
+    <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+      <button id="sideInstallBtn" class="btn-3d btn-sm" style="width:100%;">📲 <span data-i18n="install_app">Install App</span></button>
+      <div id="offlineBadgeSide" style="font-size:11.5px;color:var(--muted);text-align:center;font-weight:700;"></div>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="main-col">
+    <header class="topbar">
+      <button class="lang-pill" id="openLangModalBtn" title="Switch language"></button>
+      <div class="stat-group">
+        <button id="topInstallBtn" class="install-chip">📲 <span data-i18n="install_short">Install</span></button>
+        <div class="stat-pill" title="Streak">🔥 <span id="statStreak">1</span></div>
+        <div class="stat-pill" title="XP">⚡ <span id="statXP">0</span></div>
+        <div class="stat-pill" title="Hearts">❤️ <span id="statHearts">5</span></div>
+        <button class="stat-pill pill-toggle on" id="toggleTranslitBtn" title="Toggle Transliteration">Aa</button>
+      </div>
+    </header>
+
+    <div class="stage-wrap">
+      <main class="stage">
+        <!-- TAB: LEARN -->
+        <section id="tab-learn"></section>
+        <!-- TAB: DIALOGUES -->
+        <section id="tab-dialogues" class="hidden"></section>
+        <!-- TAB: WRITE -->
+        <section id="tab-write" class="hidden"></section>
+        <!-- TAB: PRACTICE -->
+        <section id="tab-practice" class="hidden"></section>
+        <!-- TAB: PROFILE -->
+        <section id="tab-profile" class="hidden"></section>
+      </main>
+
+      <!-- Desktop Right Rail -->
+      <aside class="right-rail">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div id="railMascot"></div>
+            <div>
+              <div style="font-weight:900;font-size:15px;" data-i18n="daily_quest">Daily Quest</div>
+              <div style="font-size:12.5px;color:var(--muted);" id="railQuestSub"></div>
+            </div>
+          </div>
+          <div class="prog-track" style="height:12px;"><div class="prog-fill" id="railQuestBar"></div></div>
+        </div>
+        <div class="card">
+          <div style="font-weight:900;font-size:15px;margin-bottom:8px;">🔊 <span data-i18n="audio_engine">Offline MP3 Audio</span></div>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.5;" id="railAudioStatus"></p>
+          <button class="btn-3d ghost btn-sm" style="width:100%;" id="railTestAudioBtn">🔊 <span data-i18n="test_voice">Test Pronunciation</span></button>
+        </div>
+        <div class="card">
+          <div style="font-weight:900;font-size:15px;margin-bottom:8px;">📚 <span data-i18n="quick_stats">Mastery Progress</span></div>
+          <div id="railMastery" style="font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-tab="learn"><span class="ico">🗺️</span><span data-i18n="nav_learn">Learn</span></button>
+  <button class="bnav-btn" data-tab="dialogues"><span class="ico">💬</span><span data-i18n="nav_dialogues">Dialogues</span></button>
+  <button class="bnav-btn" data-tab="write"><span class="ico">✍️</span><span data-i18n="nav_write">Write</span></button>
+  <button class="bnav-btn" data-tab="practice"><span class="ico">🧠</span><span data-i18n="nav_practice">Practice</span></button>
+  <button class="bnav-btn" data-tab="profile"><span class="ico">👤</span><span data-i18n="nav_profile">Profile</span></button>
+</nav>
+
+<!-- Lesson Player Overlay -->
+<div id="lessonOverlay" class="overlay hidden"></div>
+
+<!-- Modal Root -->
+<div id="modalRoot" class="modal-backdrop hidden"></div>
+
+<script>
+/* ========================================================================
+   SALMAN (سلمان) — FLAGSHIP OFFLINE-FIRST PERSIAN & ARABIC LEARNING PWA
+   ======================================================================== */
+const CURRICULUM = {"fa": {"flag": "🇮🇷", "nativeName": "فارسی", "voice": "fa-IR-DilaraNeural", "units": [{"id": 0, "color": "#0d9488", "icon": "👋", "title": {"en": "Unit 1 · Greetings", "de": "Einheit 1 · Begrüßung", "tr": "Ünite 1 · Selamlaşma"}, "desc": {"en": "Say hello, thank you & everyday polite expressions.", "de": "Hallo, Danke und höfliche Ausdrücke.", "tr": "Merhaba, teşekkür ve günlük nezaket ifadeleri."}}, {"id": 1, "color": "#2563eb", "icon": "🏡", "title": {"en": "Unit 2 · Family & Basics", "de": "Einheit 2 · Familie & Basis", "tr": "Ünite 2 · Aile ve Temeller"}, "desc": {"en": "Essential nouns: water, family members, house & book.", "de": "Wichtige Wörter: Wasser, Familie, Haus & Buch.", "tr": "Temel kelimeler: su, aile, ev ve kitap."}}, {"id": 2, "color": "#d97706", "icon": "🫖", "title": {"en": "Unit 3 · Food & Café", "de": "Einheit 3 · Essen & Café", "tr": "Ünite 3 · Yemek ve Kafe"}, "desc": {"en": "Order tea, coffee, bread & Persian classics.", "de": "Bestelle Tee, Kaffee, Brot & persische Klassiker.", "tr": "Çay, kahve, ekmek ve İran mutfağı sipariş et."}}, {"id": 3, "color": "#7c3aed", "icon": "💬", "title": {"en": "Unit 4 · Numbers & Chat", "de": "Einheit 4 · Zahlen & Gespräch", "tr": "Ünite 4 · Sayılar ve Sohbet"}, "desc": {"en": "Count 1–5 and introduce yourself naturally.", "de": "Zähle 1–5 und stelle dich natürlich vor.", "tr": "1–5 arası say ve kendini doğalca tanıt."}}], "letters": [{"audioId": "fa_l_01", "char": "ا", "name": "الف", "sound": "ā / a", "tts": "اَلِف", "nonConn": true, "forms": ["ا", "ا", "ـا", "ـا"], "strokes": [[[52, 18], [52, 82]]]}, {"audioId": "fa_l_02", "char": "ب", "name": "بِ", "sound": "b", "tts": "بِ", "nonConn": false, "forms": ["ب", "بـ", "ـبـ", "ـب"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[50, 78], [51, 79]]]}, {"audioId": "fa_l_03", "char": "پ", "name": "پِ", "sound": "p", "tts": "پِ", "nonConn": false, "forms": ["پ", "پـ", "ـپـ", "ـپ"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 78], [45, 79]], [[56, 78], [57, 79]], [[50, 86], [51, 87]]]}, {"audioId": "fa_l_04", "char": "ت", "name": "تِ", "sound": "t", "tts": "تِ", "nonConn": false, "forms": ["ت", "تـ", "ـتـ", "ـت"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 38], [45, 39]], [[56, 38], [57, 39]]]}, {"audioId": "fa_l_05", "char": "ث", "name": "ثِ", "sound": "s", "tts": "ثِ", "nonConn": false, "forms": ["ث", "ثـ", "ـثـ", "ـث"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 42], [45, 43]], [[56, 42], [57, 43]], [[50, 32], [51, 33]]]}, {"audioId": "fa_l_06", "char": "ج", "name": "جیم", "sound": "j", "tts": "جیم", "nonConn": false, "forms": ["ج", "جـ", "ـجـ", "ـج"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[52, 62], [53, 63]]]}, {"audioId": "fa_l_07", "char": "چ", "name": "چِ", "sound": "ch", "tts": "چِ", "nonConn": false, "forms": ["چ", "چـ", "ـچـ", "ـچ"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[46, 62], [47, 63]], [[58, 62], [59, 63]], [[52, 70], [53, 71]]]}, {"audioId": "fa_l_08", "char": "ح", "name": "حِ", "sound": "h", "tts": "حِ جیمی", "nonConn": false, "forms": ["ح", "حـ", "ـحـ", "ـح"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]]]}, {"audioId": "fa_l_09", "char": "خ", "name": "خِ", "sound": "kh", "tts": "خِ", "nonConn": false, "forms": ["خ", "خـ", "ـخـ", "ـخ"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[52, 20], [53, 21]]]}, {"audioId": "fa_l_10", "char": "د", "name": "دال", "sound": "d", "tts": "دال", "nonConn": true, "forms": ["د", "د", "ـد", "ـد"], "strokes": [[[44, 34], [64, 48], [62, 66], [38, 68]]]}, {"audioId": "fa_l_11", "char": "ذ", "name": "ذال", "sound": "z", "tts": "ذال", "nonConn": true, "forms": ["ذ", "ذ", "ـذ", "ـذ"], "strokes": [[[44, 34], [64, 48], [62, 66], [38, 68]], [[52, 22], [53, 23]]]}, {"audioId": "fa_l_12", "char": "ر", "name": "رِ", "sound": "r", "tts": "رِ", "nonConn": true, "forms": ["ر", "ر", "ـر", "ـر"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]]]}, {"audioId": "fa_l_13", "char": "ز", "name": "زِ", "sound": "z", "tts": "زِ", "nonConn": true, "forms": ["ز", "ز", "ـز", "ـز"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]], [[56, 22], [57, 23]]]}, {"audioId": "fa_l_14", "char": "ژ", "name": "ژِ", "sound": "zh", "tts": "ژِ", "nonConn": true, "forms": ["ژ", "ژ", "ـژ", "ـژ"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]], [[50, 24], [51, 25]], [[62, 24], [63, 25]], [[56, 16], [57, 17]]]}, {"audioId": "fa_l_15", "char": "س", "name": "سین", "sound": "s", "tts": "سین", "nonConn": false, "forms": ["س", "سـ", "ـسـ", "ـس"], "strokes": [[[84, 44], [76, 56], [68, 44], [60, 56], [50, 46], [46, 68], [30, 76], [18, 64], [20, 48]]]}, {"audioId": "fa_l_16", "char": "ش", "name": "شین", "sound": "sh", "tts": "شین", "nonConn": false, "forms": ["ش", "شـ", "ـشـ", "ـش"], "strokes": [[[84, 44], [76, 56], [68, 44], [60, 56], [50, 46], [46, 68], [30, 76], [18, 64], [20, 48]], [[62, 34], [63, 35]], [[74, 34], [75, 35]], [[68, 25], [69, 26]]]}, {"audioId": "fa_l_17", "char": "ص", "name": "صاد", "sound": "s", "tts": "صاد", "nonConn": false, "forms": ["ص", "صـ", "ـصـ", "ـص"], "strokes": [[[56, 54], [74, 40], [84, 52], [68, 58], [46, 56], [42, 72], [24, 76], [16, 62]]]}, {"audioId": "fa_l_18", "char": "ض", "name": "ضاد", "sound": "z", "tts": "ضاد", "nonConn": false, "forms": ["ض", "ضـ", "ـضـ", "ـض"], "strokes": [[[56, 54], [74, 40], [84, 52], [68, 58], [46, 56], [42, 72], [24, 76], [16, 62]], [[70, 26], [71, 27]]]}, {"audioId": "fa_l_19", "char": "ط", "name": "طا", "sound": "t", "tts": "طا", "nonConn": false, "forms": ["ط", "طـ", "ـطـ", "ـط"], "strokes": [[[30, 60], [58, 42], [78, 54], [62, 62], [24, 62]], [[46, 20], [46, 56]]]}, {"audioId": "fa_l_20", "char": "ظ", "name": "ظا", "sound": "z", "tts": "ظا", "nonConn": false, "forms": ["ظ", "ظـ", "ـظـ", "ـظ"], "strokes": [[[30, 60], [58, 42], [78, 54], [62, 62], [24, 62]], [[46, 20], [46, 56]], [[66, 30], [67, 31]]]}, {"audioId": "fa_l_21", "char": "ع", "name": "عین", "sound": "ʿ / a", "tts": "عِین", "nonConn": false, "forms": ["ع", "عـ", "ـعـ", "ـع"], "strokes": [[[64, 30], [44, 28], [40, 42], [64, 46], [36, 60], [42, 78], [72, 76]]]}, {"audioId": "fa_l_22", "char": "غ", "name": "غین", "sound": "gh", "tts": "غِین", "nonConn": false, "forms": ["غ", "غـ", "ـغـ", "ـغ"], "strokes": [[[64, 30], [44, 28], [40, 42], [64, 46], [36, 60], [42, 78], [72, 76]], [[52, 18], [53, 19]]]}, {"audioId": "fa_l_23", "char": "ف", "name": "فِ", "sound": "f", "tts": "فِ", "nonConn": false, "forms": ["ف", "فـ", "ـفـ", "ـف"], "strokes": [[[72, 42], [62, 34], [58, 46], [72, 48], [68, 64], [42, 66], [20, 60], [20, 48]], [[64, 22], [65, 23]]]}, {"audioId": "fa_l_24", "char": "ق", "name": "قاف", "sound": "gh / q", "tts": "قاف", "nonConn": false, "forms": ["ق", "قـ", "ـقـ", "ـق"], "strokes": [[[68, 38], [56, 32], [54, 44], [68, 46], [64, 68], [42, 76], [24, 66], [26, 50]], [[54, 20], [55, 21]], [[66, 20], [67, 21]]]}, {"audioId": "fa_l_25", "char": "ک", "name": "کاف", "sound": "k", "tts": "کاف", "nonConn": false, "forms": ["ک", "کـ", "ـکـ", "ـک"], "strokes": [[[74, 22], [54, 36], [72, 46], [72, 64], [42, 66], [20, 60], [20, 48]]]}, {"audioId": "fa_l_26", "char": "گ", "name": "گاف", "sound": "g", "tts": "گاف", "nonConn": false, "forms": ["گ", "گـ", "ـگـ", "ـگ"], "strokes": [[[74, 22], [54, 36], [72, 46], [72, 64], [42, 66], [20, 60], [20, 48]], [[78, 16], [58, 28]]]}, {"audioId": "fa_l_27", "char": "ل", "name": "لام", "sound": "l", "tts": "لام", "nonConn": false, "forms": ["ل", "لـ", "ـلـ", "ـل"], "strokes": [[[66, 20], [66, 66], [52, 78], [32, 74], [26, 56]]]}, {"audioId": "fa_l_28", "char": "م", "name": "میم", "sound": "m", "tts": "میم", "nonConn": false, "forms": ["م", "مـ", "ـمـ", "ـم"], "strokes": [[[66, 46], [54, 36], [46, 48], [64, 52], [38, 52], [34, 80]]]}, {"audioId": "fa_l_29", "char": "ن", "name": "نون", "sound": "n", "tts": "نون", "nonConn": false, "forms": ["ن", "نـ", "ـنـ", "ـن"], "strokes": [[[74, 42], [70, 68], [50, 76], [30, 68], [26, 44]], [[50, 44], [51, 45]]]}, {"audioId": "fa_l_30", "char": "و", "name": "واو", "sound": "v / u / o", "tts": "واو", "nonConn": true, "forms": ["و", "و", "ـو", "ـو"], "strokes": [[[62, 40], [50, 34], [46, 46], [62, 48], [54, 68], [32, 76]]]}, {"audioId": "fa_l_31", "char": "ه", "name": "هِ", "sound": "h / e", "tts": "هِ دوچشم", "nonConn": false, "forms": ["ه", "هـ", "ـهـ", "ـه"], "strokes": [[[50, 32], [68, 48], [50, 68], [32, 48], [50, 32]]]}, {"audioId": "fa_l_32", "char": "ی", "name": "یِ", "sound": "y / i", "tts": "یِ", "nonConn": false, "forms": ["ی", "یـ", "ـیـ", "ـی"], "strokes": [[[66, 34], [46, 36], [42, 48], [64, 54], [62, 72], [38, 78], [22, 66], [26, 50]]]}], "words": [{"audioId": "fa_w_01", "unit": 0, "text": "سلام", "tr": "Salām", "mean": {"en": "Hello", "de": "Hallo", "tr": "Merhaba"}}, {"audioId": "fa_w_02", "unit": 0, "text": "صبح بخیر", "tr": "Sobh bekheyr", "mean": {"en": "Good morning", "de": "Guten Morgen", "tr": "Günaydın"}}, {"audioId": "fa_w_03", "unit": 0, "text": "خداحافظ", "tr": "Khodāhāfez", "mean": {"en": "Goodbye", "de": "Auf Wiedersehen", "tr": "Hoşça kal"}}, {"audioId": "fa_w_04", "unit": 0, "text": "ممنون", "tr": "Mamnun", "mean": {"en": "Thank you", "de": "Danke", "tr": "Teşekkürler"}}, {"audioId": "fa_w_05", "unit": 0, "text": "خواهش می‌کنم", "tr": "Khāhesh mikonam", "mean": {"en": "You're welcome", "de": "Bitte schön", "tr": "Rica ederim"}}, {"audioId": "fa_w_06", "unit": 0, "text": "ببخشید", "tr": "Bebakhshid", "mean": {"en": "Excuse me", "de": "Entschuldigung", "tr": "Affedersiniz"}}, {"audioId": "fa_w_07", "unit": 0, "text": "بله", "tr": "Bale", "mean": {"en": "Yes", "de": "Ja", "tr": "Evet"}}, {"audioId": "fa_w_08", "unit": 0, "text": "نه", "tr": "Na", "mean": {"en": "No", "de": "Nein", "tr": "Hayır"}}, {"audioId": "fa_w_09", "unit": 1, "text": "آب", "tr": "Āb", "mean": {"en": "Water", "de": "Wasser", "tr": "Su"}}, {"audioId": "fa_w_10", "unit": 1, "text": "بابا", "tr": "Bābā", "mean": {"en": "Dad", "de": "Papa", "tr": "Baba"}}, {"audioId": "fa_w_11", "unit": 1, "text": "مامان", "tr": "Māmān", "mean": {"en": "Mom", "de": "Mama", "tr": "Anne"}}, {"audioId": "fa_w_12", "unit": 1, "text": "برادر", "tr": "Barādar", "mean": {"en": "Brother", "de": "Bruder", "tr": "Erkek kardeş"}}, {"audioId": "fa_w_13", "unit": 1, "text": "خواهر", "tr": "Khāhar", "mean": {"en": "Sister", "de": "Schwester", "tr": "Kız kardeş"}}, {"audioId": "fa_w_14", "unit": 1, "text": "دوست", "tr": "Dust", "mean": {"en": "Friend", "de": "Freund", "tr": "Arkadaş"}}, {"audioId": "fa_w_15", "unit": 1, "text": "خانه", "tr": "Khāneh", "mean": {"en": "House", "de": "Haus", "tr": "Ev"}}, {"audioId": "fa_w_16", "unit": 1, "text": "کتاب", "tr": "Ketāb", "mean": {"en": "Book", "de": "Buch", "tr": "Kitap"}}, {"audioId": "fa_w_17", "unit": 2, "text": "نان", "tr": "Nān", "mean": {"en": "Bread", "de": "Brot", "tr": "Ekmek"}}, {"audioId": "fa_w_18", "unit": 2, "text": "چای", "tr": "Chāy", "mean": {"en": "Tea", "de": "Tee", "tr": "Çay"}}, {"audioId": "fa_w_19", "unit": 2, "text": "قهوه", "tr": "Ghahveh", "mean": {"en": "Coffee", "de": "Kaffee", "tr": "Kahve"}}, {"audioId": "fa_w_20", "unit": 2, "text": "شیر", "tr": "Shir", "mean": {"en": "Milk", "de": "Milch", "tr": "Süt"}}, {"audioId": "fa_w_21", "unit": 2, "text": "سیب", "tr": "Sib", "mean": {"en": "Apple", "de": "Apfel", "tr": "Elma"}}, {"audioId": "fa_w_22", "unit": 2, "text": "برنج", "tr": "Berenj", "mean": {"en": "Rice", "de": "Reis", "tr": "Pirinç"}}, {"audioId": "fa_w_23", "unit": 2, "text": "خوشمزه", "tr": "Khoshmazeh", "mean": {"en": "Delicious", "de": "Lecker", "tr": "Lezzetli"}}, {"audioId": "fa_w_24", "unit": 2, "text": "لطفاً", "tr": "Lotfan", "mean": {"en": "Please", "de": "Bitte", "tr": "Lütfen"}}, {"audioId": "fa_w_25", "unit": 3, "text": "یک", "tr": "Yek", "mean": {"en": "One", "de": "Eins", "tr": "Bir"}}, {"audioId": "fa_w_26", "unit": 3, "text": "دو", "tr": "Do", "mean": {"en": "Two", "de": "Zwei", "tr": "İki"}}, {"audioId": "fa_w_27", "unit": 3, "text": "سه", "tr": "Se", "mean": {"en": "Three", "de": "Drei", "tr": "Üç"}}, {"audioId": "fa_w_28", "unit": 3, "text": "چهار", "tr": "Chahār", "mean": {"en": "Four", "de": "Vier", "tr": "Dört"}}, {"audioId": "fa_w_29", "unit": 3, "text": "پنج", "tr": "Panj", "mean": {"en": "Five", "de": "Fünf", "tr": "Beş"}}, {"audioId": "fa_w_30", "unit": 3, "text": "خوبم", "tr": "Khubam", "mean": {"en": "I am good", "de": "Mir geht es gut", "tr": "İyiyim"}}, {"audioId": "fa_w_31", "unit": 3, "text": "حال شما چطوره؟", "tr": "Hāl-e shomā chetore?", "mean": {"en": "How are you?", "de": "Wie geht es Ihnen?", "tr": "Nasılsınız?"}}, {"audioId": "fa_w_32", "unit": 3, "text": "اسم من سلمان است", "tr": "Esm-e man Salmān ast", "mean": {"en": "My name is Salman", "de": "Ich heiße Salman", "tr": "Benim adım Salman"}}], "dialogues": [{"id": "fa_dlg_1", "icon": "☕", "title": {"en": "At a Tehran Café", "de": "In einem Café in Teheran", "tr": "Tahran'da Bir Kafede"}, "lines": [{"audioId": "fa_d_1_1", "speaker": "A", "name": "سلمان", "text": "سلام! یک چای و یک نان لطفاً.", "tr": "Salām! Yek chāy va yek nān lotfan.", "mean": {"en": "Hello! One tea and one bread, please.", "de": "Hallo! Einen Tee und ein Brot, bitte.", "tr": "Merhaba! Bir çay ve bir ekmek lütfen."}}, {"audioId": "fa_d_1_2", "speaker": "B", "name": "سارا", "text": "بله، بفرمایید! آب هم می‌خواهید؟", "tr": "Bale, befarmāyid! Āb ham mikhāhid?", "mean": {"en": "Yes, here you go! Would you also like water?", "de": "Ja, bitte sehr! Möchten Sie auch Wasser?", "tr": "Evet, buyurun! Su da ister misiniz?"}}, {"audioId": "fa_d_1_3", "speaker": "A", "name": "سلمان", "text": "بله لطفاً. این چای خیلی خوشمزه است!", "tr": "Bale lotfan. In chāy kheyli khoshmazeh ast!", "mean": {"en": "Yes please. This tea is very delicious!", "de": "Ja bitte. Dieser Tee ist sehr lecker!", "tr": "Evet lütfen. Bu çay çok lezzetli!"}}, {"audioId": "fa_d_1_4", "speaker": "B", "name": "سارا", "text": "نوش جان! خواهش می‌کنم.", "tr": "Nush-e jān! Khāhesh mikonam.", "mean": {"en": "Enjoy! You're welcome.", "de": "Guten Appetit! Bitte schön.", "tr": "Afiyet olsun! Rica ederim."}}]}, {"id": "fa_dlg_2", "icon": "👋", "title": {"en": "Meeting a New Friend", "de": "Einen neuen Freund treffen", "tr": "Yeni Bir Arkadaşla Tanışma"}, "lines": [{"audioId": "fa_d_2_1", "speaker": "A", "name": "سلمان", "text": "صبح بخیر! حال شما چطوره؟", "tr": "Sobh bekheyr! Hāl-e shomā chetore?", "mean": {"en": "Good morning! How are you?", "de": "Guten Morgen! Wie geht es Ihnen?", "tr": "Günaydın! Nasılsınız?"}}, {"audioId": "fa_d_2_2", "speaker": "B", "name": "رضا", "text": "ممنون، من خوبم! اسم شما چیه؟", "tr": "Mamnun, man khubam! Esm-e shomā chiye?", "mean": {"en": "Thanks, I'm good! What is your name?", "de": "Danke, mir geht es gut! Wie heißen Sie?", "tr": "Teşekkürler, iyiyim! Adınız ne?"}}, {"audioId": "fa_d_2_3", "speaker": "A", "name": "سلمان", "text": "اسم من سلمان است. خوشوقتم!", "tr": "Esm-e man Salmān ast. Khoshvaghtam!", "mean": {"en": "My name is Salman. Nice to meet you!", "de": "Ich heiße Salman. Freut mich!", "tr": "Benim adım Salman. Tanıştığıma memnun oldum!"}}, {"audioId": "fa_d_2_4", "speaker": "B", "name": "رضا", "text": "من هم خوشوقتم، دوست من! خداحافظ.", "tr": "Man ham khoshvaghtam, dust-e man! Khodāhāfez.", "mean": {"en": "Nice to meet you too, my friend! Goodbye.", "de": "Freut mich auch, mein Freund! Auf Wiedersehen.", "tr": "Ben de memnun oldum, arkadaşım! Hoşça kal."}}]}, {"id": "fa_dlg_3", "icon": "🏡", "title": {"en": "At Home with Family", "de": "Zu Hause bei der Familie", "tr": "Evde Aileyle"}, "lines": [{"audioId": "fa_d_3_1", "speaker": "A", "name": "مامان", "text": "سلام سلمان! بابا و خواهرت کجا هستند؟", "tr": "Salām Salmān! Bābā va khāharet kojā hastand?", "mean": {"en": "Hello Salman! Where are Dad and your sister?", "de": "Hallo Salman! Wo sind Papa und deine Schwester?", "tr": "Merhaba Salman! Baba ve kız kardeşin nerede?"}}, {"audioId": "fa_d_3_2", "speaker": "B", "name": "سلمان", "text": "آن‌ها در خانه هستند و کتاب می‌خوانند.", "tr": "Ānhā dar khāneh hastand va ketāb mikhānand.", "mean": {"en": "They are at home reading a book.", "de": "Sie sind zu Hause und lesen ein Buch.", "tr": "Evdeler ve kitap okuyorlar."}}, {"audioId": "fa_d_3_3", "speaker": "A", "name": "مامان", "text": "سیب و شیر روی میز است.", "tr": "Sib va shir ru-ye miz ast.", "mean": {"en": "The apple and milk are on the table.", "de": "Der Apfel und die Milch sind auf dem Tisch.", "tr": "Elma ve süt masanın üzerinde."}}, {"audioId": "fa_d_3_4", "speaker": "B", "name": "سلمان", "text": "ممنون مامان!", "tr": "Mamnun māmān!", "mean": {"en": "Thank you, Mom!", "de": "Danke, Mama!", "tr": "Teşekkürler anne!"}}]}]}, "ar": {"flag": "🇸🇦", "nativeName": "العربية", "voice": "ar-SA-ZariyahNeural", "units": [{"id": 0, "color": "#0d9488", "icon": "🌙", "title": {"en": "Unit 1 · Greetings (Fusha)", "de": "Einheit 1 · Begrüßung (Fusha)", "tr": "Ünite 1 · Selamlaşma (Fasih)"}, "desc": {"en": "Authentic Modern Standard Arabic greetings with Tashkeel.", "de": "Authentische hocharabische Grüße mit Vokalzeichen.", "tr": "Harekeli Fasih Arapça selamlaşma ifadeleri."}}, {"id": 1, "color": "#2563eb", "icon": "🏡", "title": {"en": "Unit 2 · Family & Basics", "de": "Einheit 2 · Familie & Basis", "tr": "Ünite 2 · Aile ve Temeller"}, "desc": {"en": "Water, father, mother, brother, sister & everyday nouns.", "de": "Wasser, Vater, Mutter, Geschwister & Basiswörter.", "tr": "Su, baba, anne, kardeş ve temel kelimeler."}}, {"id": 2, "color": "#d97706", "icon": "☕", "title": {"en": "Unit 3 · Food & Café", "de": "Einheit 3 · Essen & Café", "tr": "Ünite 3 · Yemek ve Kafe"}, "desc": {"en": "Bread, tea, coffee, milk & polite ordering phrases.", "de": "Brot, Tee, Kaffee, Milch & höfliches Bestellen.", "tr": "Ekmek, çay, kahve, süt ve nazik sipariş kalıpları."}}, {"id": 3, "color": "#7c3aed", "icon": "💬", "title": {"en": "Unit 4 · Numbers & Chat", "de": "Einheit 4 · Zahlen & Gespräch", "tr": "Ünite 4 · Sayılar ve Sohbet"}, "desc": {"en": "Numbers 1–5 and introducing yourself in Arabic.", "de": "Zahlen 1–5 und dich auf Arabisch vorstellen.", "tr": "1–5 arası sayılar ve Arapça kendini tanıtma."}}], "letters": [{"audioId": "ar_l_01", "char": "ا", "name": "أَلِف", "sound": "ā / a", "tts": "أَلِف", "nonConn": true, "forms": ["ا", "ا", "ـا", "ـا"], "strokes": [[[52, 18], [52, 82]]]}, {"audioId": "ar_l_02", "char": "ب", "name": "بَاء", "sound": "b", "tts": "بَاء", "nonConn": false, "forms": ["ب", "بـ", "ـبـ", "ـب"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[50, 78], [51, 79]]]}, {"audioId": "ar_l_03", "char": "ت", "name": "تَاء", "sound": "t", "tts": "تَاء", "nonConn": false, "forms": ["ت", "تـ", "ـتـ", "ـت"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 38], [45, 39]], [[56, 38], [57, 39]]]}, {"audioId": "ar_l_04", "char": "ث", "name": "ثَاء", "sound": "th", "tts": "ثَاء", "nonConn": false, "forms": ["ث", "ثـ", "ـثـ", "ـث"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 42], [45, 43]], [[56, 42], [57, 43]], [[50, 32], [51, 33]]]}, {"audioId": "ar_l_05", "char": "ج", "name": "جِيم", "sound": "j", "tts": "جِيم", "nonConn": false, "forms": ["ج", "جـ", "ـجـ", "ـج"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[52, 62], [53, 63]]]}, {"audioId": "ar_l_06", "char": "ح", "name": "حَاء", "sound": "ḥ", "tts": "حَاء", "nonConn": false, "forms": ["ح", "حـ", "ـحـ", "ـح"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]]]}, {"audioId": "ar_l_07", "char": "خ", "name": "خَاء", "sound": "kh", "tts": "خَاء", "nonConn": false, "forms": ["خ", "خـ", "ـخـ", "ـخ"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[52, 20], [53, 21]]]}, {"audioId": "ar_l_08", "char": "د", "name": "دَال", "sound": "d", "tts": "دَال", "nonConn": true, "forms": ["د", "د", "ـد", "ـد"], "strokes": [[[44, 34], [64, 48], [62, 66], [38, 68]]]}, {"audioId": "ar_l_09", "char": "ذ", "name": "ذَال", "sound": "dh", "tts": "ذَال", "nonConn": true, "forms": ["ذ", "ذ", "ـذ", "ـذ"], "strokes": [[[44, 34], [64, 48], [62, 66], [38, 68]], [[52, 22], [53, 23]]]}, {"audioId": "ar_l_10", "char": "ر", "name": "رَاء", "sound": "r", "tts": "رَاء", "nonConn": true, "forms": ["ر", "ر", "ـر", "ـر"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]]]}, {"audioId": "ar_l_11", "char": "ز", "name": "زَاي", "sound": "z", "tts": "زَاي", "nonConn": true, "forms": ["ز", "ز", "ـز", "ـز"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]], [[56, 22], [57, 23]]]}, {"audioId": "ar_l_12", "char": "س", "name": "سِين", "sound": "s", "tts": "سِين", "nonConn": false, "forms": ["س", "سـ", "ـسـ", "ـس"], "strokes": [[[84, 44], [76, 56], [68, 44], [60, 56], [50, 46], [46, 68], [30, 76], [18, 64], [20, 48]]]}, {"audioId": "ar_l_13", "char": "ش", "name": "شِين", "sound": "sh", "tts": "شِين", "nonConn": false, "forms": ["ش", "شـ", "ـشـ", "ـش"], "strokes": [[[84, 44], [76, 56], [68, 44], [60, 56], [50, 46], [46, 68], [30, 76], [18, 64], [20, 48]], [[62, 34], [63, 35]], [[74, 34], [75, 35]], [[68, 25], [69, 26]]]}, {"audioId": "ar_l_14", "char": "ص", "name": "صَاد", "sound": "ṣ", "tts": "صَاد", "nonConn": false, "forms": ["ص", "صـ", "ـصـ", "ـص"], "strokes": [[[56, 54], [74, 40], [84, 52], [68, 58], [46, 56], [42, 72], [24, 76], [16, 62]]]}, {"audioId": "ar_l_15", "char": "ض", "name": "ضَاد", "sound": "ḍ", "tts": "ضَاد", "nonConn": false, "forms": ["ض", "ضـ", "ـضـ", "ـض"], "strokes": [[[56, 54], [74, 40], [84, 52], [68, 58], [46, 56], [42, 72], [24, 76], [16, 62]], [[70, 26], [71, 27]]]}, {"audioId": "ar_l_16", "char": "ط", "name": "طَاء", "sound": "ṭ", "tts": "طَاء", "nonConn": false, "forms": ["ط", "طـ", "ـطـ", "ـط"], "strokes": [[[30, 60], [58, 42], [78, 54], [62, 62], [24, 62]], [[46, 20], [46, 56]]]}, {"audioId": "ar_l_17", "char": "ظ", "name": "ظَاء", "sound": "ẓ", "tts": "ظَاء", "nonConn": false, "forms": ["ظ", "ظـ", "ـظـ", "ـظ"], "strokes": [[[30, 60], [58, 42], [78, 54], [62, 62], [24, 62]], [[46, 20], [46, 56]], [[66, 30], [67, 31]]]}, {"audioId": "ar_l_18", "char": "ع", "name": "عَيْن", "sound": "ʿ", "tts": "عَيْن", "nonConn": false, "forms": ["ع", "عـ", "ـعـ", "ـع"], "strokes": [[[64, 30], [44, 28], [40, 42], [64, 46], [36, 60], [42, 78], [72, 76]]]}, {"audioId": "ar_l_19", "char": "غ", "name": "غَيْن", "sound": "gh", "tts": "غَيْن", "nonConn": false, "forms": ["غ", "غـ", "ـغـ", "ـغ"], "strokes": [[[64, 30], [44, 28], [40, 42], [64, 46], [36, 60], [42, 78], [72, 76]], [[52, 18], [53, 19]]]}, {"audioId": "ar_l_20", "char": "ف", "name": "فَاء", "sound": "f", "tts": "فَاء", "nonConn": false, "forms": ["ف", "فـ", "ـفـ", "ـف"], "strokes": [[[72, 42], [62, 34], [58, 46], [72, 48], [68, 64], [42, 66], [20, 60], [20, 48]], [[64, 22], [65, 23]]]}, {"audioId": "ar_l_21", "char": "ق", "name": "قَاف", "sound": "q", "tts": "قَاف", "nonConn": false, "forms": ["ق", "قـ", "ـقـ", "ـق"], "strokes": [[[68, 38], [56, 32], [54, 44], [68, 46], [64, 68], [42, 76], [24, 66], [26, 50]], [[54, 20], [55, 21]], [[66, 20], [67, 21]]]}, {"audioId": "ar_l_22", "char": "ك", "name": "كَاف", "sound": "k", "tts": "كَاف", "nonConn": false, "forms": ["ك", "كـ", "ـكـ", "ـك"], "strokes": [[[72, 24], [72, 64], [42, 66], [20, 60], [20, 48]], [[54, 36], [42, 44], [52, 48], [42, 54]]]}, {"audioId": "ar_l_23", "char": "ل", "name": "لَام", "sound": "l", "tts": "لَام", "nonConn": false, "forms": ["ل", "لـ", "ـلـ", "ـل"], "strokes": [[[66, 20], [66, 66], [52, 78], [32, 74], [26, 56]]]}, {"audioId": "ar_l_24", "char": "م", "name": "مِيم", "sound": "m", "tts": "مِيم", "nonConn": false, "forms": ["م", "مـ", "ـمـ", "ـم"], "strokes": [[[66, 46], [54, 36], [46, 48], [64, 52], [38, 52], [34, 80]]]}, {"audioId": "ar_l_25", "char": "ن", "name": "نُون", "sound": "n", "tts": "نُون", "nonConn": false, "forms": ["ن", "نـ", "ـنـ", "ـن"], "strokes": [[[74, 42], [70, 68], [50, 76], [30, 68], [26, 44]], [[50, 44], [51, 45]]]}, {"audioId": "ar_l_26", "char": "ه", "name": "هَاء", "sound": "h", "tts": "هَاء", "nonConn": false, "forms": ["ه", "هـ", "ـهـ", "ـه"], "strokes": [[[50, 32], [68, 48], [50, 68], [32, 48], [50, 32]]]}, {"audioId": "ar_l_27", "char": "و", "name": "وَاو", "sound": "w / ū", "tts": "وَاو", "nonConn": true, "forms": ["و", "و", "ـو", "ـو"], "strokes": [[[62, 40], [50, 34], [46, 46], [62, 48], [54, 68], [32, 76]]]}, {"audioId": "ar_l_28", "char": "ي", "name": "يَاء", "sound": "y / ī", "tts": "يَاء", "nonConn": false, "forms": ["ي", "يـ", "ـيـ", "ـي"], "strokes": [[[66, 34], [46, 36], [42, 48], [64, 54], [62, 72], [38, 78], [22, 66], [26, 50]], [[42, 86], [43, 87]], [[54, 86], [55, 87]]]}], "words": [{"audioId": "ar_w_01", "unit": 0, "text": "السَّلَامُ عَلَيْكُمْ", "tr": "As-salāmu ʿalaykum", "mean": {"en": "Peace be upon you", "de": "Friede sei mit dir", "tr": "Selamün aleyküm"}}, {"audioId": "ar_w_02", "unit": 0, "text": "مَرْحَبًا", "tr": "Marḥaban", "mean": {"en": "Hello / Welcome", "de": "Hallo / Willkommen", "tr": "Merhaba"}}, {"audioId": "ar_w_03", "unit": 0, "text": "صَبَاحُ الْخَيْرِ", "tr": "Ṣabāḥu l-khayr", "mean": {"en": "Good morning", "de": "Guten Morgen", "tr": "Günaydın"}}, {"audioId": "ar_w_04", "unit": 0, "text": "مَعَ السَّلَامَةِ", "tr": "Maʿa s-salāmah", "mean": {"en": "Goodbye", "de": "Auf Wiedersehen", "tr": "Hoşça kal"}}, {"audioId": "ar_w_05", "unit": 0, "text": "شُكْرًا", "tr": "Shukran", "mean": {"en": "Thank you", "de": "Danke", "tr": "Teşekkürler"}}, {"audioId": "ar_w_06", "unit": 0, "text": "عَفْوًا", "tr": "ʿAfwan", "mean": {"en": "You're welcome / Sorry", "de": "Bitte / Entschuldigung", "tr": "Rica ederim"}}, {"audioId": "ar_w_07", "unit": 0, "text": "نَعَمْ", "tr": "Naʿam", "mean": {"en": "Yes", "de": "Ja", "tr": "Evet"}}, {"audioId": "ar_w_08", "unit": 0, "text": "لَا", "tr": "Lā", "mean": {"en": "No", "de": "Nein", "tr": "Hayır"}}, {"audioId": "ar_w_09", "unit": 1, "text": "مَاءٌ", "tr": "Māʾun", "mean": {"en": "Water", "de": "Wasser", "tr": "Su"}}, {"audioId": "ar_w_10", "unit": 1, "text": "أَبٌ", "tr": "Abun", "mean": {"en": "Father", "de": "Vater", "tr": "Baba"}}, {"audioId": "ar_w_11", "unit": 1, "text": "أُمٌّ", "tr": "Ummun", "mean": {"en": "Mother", "de": "Mutter", "tr": "Anne"}}, {"audioId": "ar_w_12", "unit": 1, "text": "أَخٌ", "tr": "Akhun", "mean": {"en": "Brother", "de": "Bruder", "tr": "Erkek kardeş"}}, {"audioId": "ar_w_13", "unit": 1, "text": "أُخْتٌ", "tr": "Ukhtun", "mean": {"en": "Sister", "de": "Schwester", "tr": "Kız kardeş"}}, {"audioId": "ar_w_14", "unit": 1, "text": "صَدِيقٌ", "tr": "Ṣadīqun", "mean": {"en": "Friend", "de": "Freund", "tr": "Arkadaş"}}, {"audioId": "ar_w_15", "unit": 1, "text": "بَيْتٌ", "tr": "Baytun", "mean": {"en": "House", "de": "Haus", "tr": "Ev"}}, {"audioId": "ar_w_16", "unit": 1, "text": "كِتَابٌ", "tr": "Kitābun", "mean": {"en": "Book", "de": "Buch", "tr": "Kitap"}}, {"audioId": "ar_w_17", "unit": 2, "text": "خُبْزٌ", "tr": "Khubzun", "mean": {"en": "Bread", "de": "Brot", "tr": "Ekmek"}}, {"audioId": "ar_w_18", "unit": 2, "text": "شَايٌ", "tr": "Shāyun", "mean": {"en": "Tea", "de": "Tee", "tr": "Çay"}}, {"audioId": "ar_w_19", "unit": 2, "text": "قَهْوَةٌ", "tr": "Qahwatun", "mean": {"en": "Coffee", "de": "Kaffee", "tr": "Kahve"}}, {"audioId": "ar_w_20", "unit": 2, "text": "حَلِيبٌ", "tr": "Ḥalībun", "mean": {"en": "Milk", "de": "Milch", "tr": "Süt"}}, {"audioId": "ar_w_21", "unit": 2, "text": "تُفَّاحَةٌ", "tr": "Tuffāḥatun", "mean": {"en": "Apple", "de": "Apfel", "tr": "Elma"}}, {"audioId": "ar_w_22", "unit": 2, "text": "أُرْزٌ", "tr": "Urzun", "mean": {"en": "Rice", "de": "Reis", "tr": "Pirinç"}}, {"audioId": "ar_w_23", "unit": 2, "text": "لَذِيذٌ", "tr": "Ladhīdhun", "mean": {"en": "Delicious", "de": "Lecker", "tr": "Lezzetli"}}, {"audioId": "ar_w_24", "unit": 2, "text": "مِنْ فَضْلِكَ", "tr": "Min faḍlika", "mean": {"en": "Please", "de": "Bitte", "tr": "Lütfen"}}, {"audioId": "ar_w_25", "unit": 3, "text": "وَاحِدٌ", "tr": "Wāḥidun", "mean": {"en": "One", "de": "Eins", "tr": "Bir"}}, {"audioId": "ar_w_26", "unit": 3, "text": "اِثْنَانِ", "tr": "Ithnāni", "mean": {"en": "Two", "de": "Zwei", "tr": "İki"}}, {"audioId": "ar_w_27", "unit": 3, "text": "ثَلَاثَةٌ", "tr": "Thalāthatun", "mean": {"en": "Three", "de": "Drei", "tr": "Üç"}}, {"audioId": "ar_w_28", "unit": 3, "text": "أَرْبَعَةٌ", "tr": "Arbaʿatun", "mean": {"en": "Four", "de": "Vier", "tr": "Dört"}}, {"audioId": "ar_w_29", "unit": 3, "text": "خَمْسَةٌ", "tr": "Khamsatun", "mean": {"en": "Five", "de": "Fünf", "tr": "Beş"}}, {"audioId": "ar_w_30", "unit": 3, "text": "أَنَا بِخَيْرٍ", "tr": "Anā bi-khayr", "mean": {"en": "I am fine", "de": "Mir geht es gut", "tr": "İyiyim"}}, {"audioId": "ar_w_31", "unit": 3, "text": "كَيْفَ حَالُكَ؟", "tr": "Kayfa ḥāluka?", "mean": {"en": "How are you?", "de": "Wie geht es dir?", "tr": "Nasılsın?"}}, {"audioId": "ar_w_32", "unit": 3, "text": "اِسْمِي سَلْمَانُ", "tr": "Ismī Salmān", "mean": {"en": "My name is Salman", "de": "Ich heiße Salman", "tr": "Benim adım Salman"}}], "dialogues": [{"id": "ar_dlg_1", "icon": "☕", "title": {"en": "At an Arabic Café", "de": "In einem arabischen Café", "tr": "Bir Arap Kafesinde"}, "lines": [{"audioId": "ar_d_1_1", "speaker": "A", "name": "سَلْمَان", "text": "السَّلَامُ عَلَيْكُمْ! قَهْوَةً وَمَاءً مِنْ فَضْلِكَ.", "tr": "As-salāmu ʿalaykum! Qahwatan wa māʾan min faḍlika.", "mean": {"en": "Peace be upon you! A coffee and water, please.", "de": "Friede sei mit dir! Einen Kaffee und Wasser, bitte.", "tr": "Selamün aleyküm! Bir kahve ve su lütfen."}}, {"audioId": "ar_d_1_2", "speaker": "B", "name": "عُمَر", "text": "وَعَلَيْكُمُ السَّلَامُ! هَلْ تُرِيدُ شَايًا أَيْضًا؟", "tr": "Wa ʿalaykumu s-salām! Hal turīdu shāyan ayḍan?", "mean": {"en": "And peace upon you! Do you want tea as well?", "de": "Und Friede mit dir! Möchtest du auch Tee?", "tr": "Ve aleyküm selam! Çay da ister misin?"}}, {"audioId": "ar_d_1_3", "speaker": "A", "name": "سَلْمَان", "text": "لَا، شُكْرًا. الْقَهْوَةُ لَذِيذَةٌ جِدًّا!", "tr": "Lā, shukran. Al-qahwatu ladhīdhatun jiddan!", "mean": {"en": "No, thank you. The coffee is very delicious!", "de": "Nein, danke. Der Kaffee ist sehr lecker!", "tr": "Hayır, teşekkürler. Kahve çok lezzetli!"}}, {"audioId": "ar_d_1_4", "speaker": "B", "name": "عُمَر", "text": "عَفْوًا! بِالصِّحَّةِ وَالْعَافِيَةِ.", "tr": "ʿAfwan! Bi-ṣ-ṣiḥḥati wa l-ʿāfiyah.", "mean": {"en": "You're welcome! Enjoy your drink.", "de": "Bitte schön! Wohl bekomm's.", "tr": "Rica ederim! Afiyet olsun."}}]}, {"id": "ar_dlg_2", "icon": "👋", "title": {"en": "Meeting a New Friend", "de": "Einen neuen Freund treffen", "tr": "Yeni Bir Arkadaşla Tanışma"}, "lines": [{"audioId": "ar_d_2_1", "speaker": "A", "name": "سَلْمَان", "text": "صَبَاحُ الْخَيْرِ! كَيْفَ حَالُكَ؟", "tr": "Ṣabāḥu l-khayr! Kayfa ḥāluka?", "mean": {"en": "Good morning! How are you?", "de": "Guten Morgen! Wie geht es dir?", "tr": "Günaydın! Nasılsın?"}}, {"audioId": "ar_d_2_2", "speaker": "B", "name": "لَيْلَى", "text": "أَنَا بِخَيْرٍ، شُكْرًا! مَا اسْمُكَ؟", "tr": "Anā bi-khayr, shukran! Mā smuka?", "mean": {"en": "I am fine, thank you! What is your name?", "de": "Mir geht es gut, danke! Wie heißt du?", "tr": "İyiyim, teşekkürler! Adın ne?"}}, {"audioId": "ar_d_2_3", "speaker": "A", "name": "سَلْمَان", "text": "اِسْمِي سَلْمَانُ. تَشَرَّفْنَا!", "tr": "Ismī Salmān. Tasharrafnā!", "mean": {"en": "My name is Salman. Nice to meet you!", "de": "Ich heiße Salman. Freut mich!", "tr": "Benim adım Salman. Tanıştığıma memnun oldum!"}}, {"audioId": "ar_d_2_4", "speaker": "B", "name": "لَيْلَى", "text": "مَعَ السَّلَامَةِ يَا صَدِيقِي!", "tr": "Maʿa s-salāmati yā ṣadīqī!", "mean": {"en": "Goodbye, my friend!", "de": "Auf Wiedersehen, mein Freund!", "tr": "Hoşça kal arkadaşım!"}}]}, {"id": "ar_dlg_3", "icon": "🏡", "title": {"en": "At Home with Family", "de": "Zu Hause bei der Familie", "tr": "Evde Aileyle"}, "lines": [{"audioId": "ar_d_3_1", "speaker": "A", "name": "الأُمّ", "text": "مَرْحَبًا يَا سَلْمَانُ! أَيْنَ أَبُوكَ وَأُخْتُكَ؟", "tr": "Marḥaban yā Salmān! Ayna abūka wa ukhtuka?", "mean": {"en": "Hello Salman! Where are your father and sister?", "de": "Hallo Salman! Wo sind dein Vater und deine Schwester?", "tr": "Merhaba Salman! Baban ve kız kardeşin nerede?"}}, {"audioId": "ar_d_3_2", "speaker": "B", "name": "سَلْمَان", "text": "هُمَا فِي الْبَيْتِ يَقْرَآنِ كِتَابًا.", "tr": "Humā fī l-bayti yaqraʾāni kitāban.", "mean": {"en": "They are at home reading a book.", "de": "Sie sind zu Hause und lesen ein Buch.", "tr": "Evdeler ve kitap okuyorlar."}}, {"audioId": "ar_d_3_3", "speaker": "A", "name": "الأُمّ", "text": "الْخُبْزُ وَالْحَلِيبُ عَلَى الطَّاوِلَةِ.", "tr": "Al-khubzu wa l-ḥalību ʿalā ṭ-ṭāwilah.", "mean": {"en": "The bread and milk are on the table.", "de": "Das Brot und die Milch sind auf dem Tisch.", "tr": "Ekmek ve süt masanın üzerinde."}}, {"audioId": "ar_d_3_4", "speaker": "B", "name": "سَلْمَان", "text": "شُكْرًا يَا أُمِّي!", "tr": "Shukran yā ummī!", "mean": {"en": "Thank you, my mother!", "de": "Danke, meine Mutter!", "tr": "Teşekkürler anneciğim!"}}]}]}};
+
+const I18N = {
+  en: {
+    tagline: "Persian & Arabic Offline PWA",
+    nav_learn: "Learn", nav_dialogues: "Dialogues", nav_write: "Write", nav_practice: "Practice", nav_profile: "Profile",
+    install_app: "Install App", install_short: "Install", installed: "Installed ✓",
+    daily_quest: "Daily Quest", audio_engine: "Offline MP3 Engine", test_voice: "Test Pronunciation",
+    quick_stats: "Mastery Progress", guidebook: "Guidebook", start_lesson: "Start", locked: "Locked",
+    lesson_vocab: "Lesson", unit_quiz: "Unit Quiz",
+    play_all: "Play Conversation", tap_reveal: "Tap card to reveal meaning",
+    again: "Again", good: "Good", easy: "Easy", rapid_fire: "60s Rapid-Fire Quiz",
+    rapid_desc: "Match as many words as you can in 60 seconds!", refill_hearts: "Refill Hearts",
+    refill_desc: "Answer 3 quick questions to restore 5 hearts.",
+    choose_langs: "Choose Your Languages", i_speak: "I speak:", i_want_learn: "I want to learn:",
+    save_continue: "Start Learning",
+    replay_demo: "Replay Guide", clear_pad: "Clear", listen: "Listen",
+    stroke_prompt: "Watch the animated guide, then draw in the exact direction!",
+    stroke_ok: "Bravo! Perfect stroke direction! ✓",
+    stroke_wrong_dir: "Wrong direction! Follow the green dot → arrow path.",
+    stroke_short: "Draw a longer, clearer stroke along the guide.",
+    isolated: "Isolated", initial: "Initial", medial: "Medial", final: "Final",
+    non_connector: "Non-connector (does not join to the left)",
+    check: "Check", continue_btn: "Continue", correct_msg: "Awesome! Correct!", wrong_msg: "Correct answer:",
+    lesson_complete: "Lesson Complete!", earned_xp: "XP Earned", back_path: "Back to Path",
+    pick_meaning: "Select the correct meaning", listen_pick: "Listen and pick the matching word",
+    build_phrase: "Arrange the words in order", match_pairs: "Match the pairs",
+    settings: "Settings & Offline PWA", dark_mode: "Dark Mode", unlock_all: "Unlock All Units (Demo)",
+    daily_goal: "Daily XP Goal", reset_progress: "Reset Progress",
+    ios_install_title: "Install Salman on iPhone / iPad",
+    ios_install_steps: "1. Tap the Share button (⬆️) in Safari.<br>2. Scroll down and tap <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b> — Salman now works like a native offline app!",
+    desktop_install_hint: "Install Salman directly from your browser address bar (Install icon ⊕) or Chrome Menu → Save and share → Install page as app."
+  },
+  de: {
+    tagline: "Persisch & Arabisch Offline-PWA",
+    nav_learn: "Lernen", nav_dialogues: "Dialoge", nav_write: "Schreiben", nav_practice: "Üben", nav_profile: "Profil",
+    install_app: "App installieren", install_short: "Installieren", installed: "Installiert ✓",
+    daily_quest: "Tagesziel", audio_engine: "Offline-MP3-Audio", test_voice: "Aussprache testen",
+    quick_stats: "Fortschritt", guidebook: "Leitfaden", start_lesson: "Start", locked: "Gesperrt",
+    lesson_vocab: "Lektion", unit_quiz: "Einheit-Quiz",
+    play_all: "Dialog abspielen", tap_reveal: "Tippe zum Umdrehen",
+    again: "Nochmal", good: "Gut", easy: "Leicht", rapid_fire: "60s Schnell-Quiz",
+    rapid_desc: "Ordne in 60 Sekunden so viele Wörter wie möglich zu!", refill_hearts: "Herzen auffüllen",
+    refill_desc: "Beantworte 3 kurze Fragen für 5 neue Herzen.",
+    choose_langs: "Sprachen auswählen", i_speak: "Ich spreche:", i_want_learn: "Ich möchte lernen:",
+    save_continue: "Jetzt lernen",
+    replay_demo: "Anleitung", clear_pad: "Löschen", listen: "Anhören",
+    stroke_prompt: "Sieh dir die Animation an und zeichne in der richtigen Richtung!",
+    stroke_ok: "Bravo! Perfekte Schreibrichtung! ✓",
+    stroke_wrong_dir: "Falsche Richtung! Folge dem grünen Punkt → Pfeil.",
+    stroke_short: "Zeichne einen längeren, deutlicheren Strich.",
+    isolated: "Isoliert", initial: "Anfang", medial: "Mitte", final: "Ende",
+    non_connector: "Verbindet sich nicht nach links",
+    check: "Prüfen", continue_btn: "Weiter", correct_msg: "Super! Richtig!", wrong_msg: "Richtige Antwort:",
+    lesson_complete: "Lektion abgeschlossen!", earned_xp: "XP erhalten", back_path: "Zurück zum Pfad",
+    pick_meaning: "Wähle die richtige Bedeutung", listen_pick: "Höre zu und wähle das richtige Wort",
+    build_phrase: "Bringe die Wörter in die richtige Reihenfolge", match_pairs: "Finde die Paare",
+    settings: "Einstellungen & Offline-PWA", dark_mode: "Dunkelmodus", unlock_all: "Alle Einheiten freischalten",
+    daily_goal: "Tagesziel (XP)", reset_progress: "Fortschritt zurücksetzen",
+    ios_install_title: "Salman auf iPhone / iPad installieren",
+    ios_install_steps: "1. Tippe in Safari auf <b>Teilen (⬆️)</b>.<br>2. Wähle <b>Zum Home-Bildschirm</b>.<br>3. Tippe auf <b>Hinzufügen</b> — fertig!",
+    desktop_install_hint: "Installiere Salman direkt über das Installationssymbol (⊕) in der Adressleiste von Chrome/Edge."
+  },
+  tr: {
+    tagline: "Farsça & Arapça Çevrimdışı PWA",
+    nav_learn: "Öğren", nav_dialogues: "Diyaloglar", nav_write: "Yaz", nav_practice: "Pratik", nav_profile: "Profil",
+    install_app: "Uygulamayı Kur", install_short: "Kur", installed: "Kuruldu ✓",
+    daily_quest: "Günlük Hedef", audio_engine: "Çevrimdışı MP3 Ses", test_voice: "Telaffuzu Test Et",
+    quick_stats: "İlerleme", guidebook: "Rehber", start_lesson: "Başla", locked: "Kilitli",
+    lesson_vocab: "Ders", unit_quiz: "Ünite Testi",
+    play_all: "Diyaloğu Dinle", tap_reveal: "Anlamı görmek için dokun",
+    again: "Tekrar", good: "İyi", easy: "Kolay", rapid_fire: "60sn Hızlı Yarışma",
+    rapid_desc: "60 saniyede olabildiğince çok kelime eşleştir!", refill_hearts: "Can Yenile",
+    refill_desc: "5 can kazanmak için 3 hızlı soruyu cevapla.",
+    choose_langs: "Dillerini Seç", i_speak: "Bildiğim dil:", i_want_learn: "Öğrenmek istediğim:",
+    save_continue: "Öğrenmeye Başla",
+    replay_demo: "Animasyon", clear_pad: "Temizle", listen: "Dinle",
+    stroke_prompt: "Animasyonu izle, sonra doğru yönde çiz!",
+    stroke_ok: "Harika! Doğru çizim yönü! ✓",
+    stroke_wrong_dir: "Yanlış yön! Yeşil noktadan ok yönüne doğru çiz.",
+    stroke_short: "Kılavuz boyunca daha uzun ve net çiz.",
+    isolated: "Tek", initial: "Başta", medial: "Ortada", final: "Sonda",
+    non_connector: "Sola bağlanmayan harf",
+    check: "Kontrol Et", continue_btn: "Devam", correct_msg: "Harika! Doğru!", wrong_msg: "Doğru cevap:",
+    lesson_complete: "Ders Tamamlandı!", earned_xp: "Kazanılan XP", back_path: "Yola Dön",
+    pick_meaning: "Doğru anlamı seç", listen_pick: "Dinle ve doğru kelimeyi seç",
+    build_phrase: "Kelimeleri doğru sıraya diz", match_pairs: "Eşleştir",
+    settings: "Ayarlar & Çevrimdışı PWA", dark_mode: "Karanlık Mod", unlock_all: "Tüm Üniteleri Aç (Demo)",
+    daily_goal: "Günlük XP Hedefi", reset_progress: "İlerlemeyi Sıfırla",
+    ios_install_title: "iPhone / iPad'e Salman Kurulumu",
+    ios_install_steps: "1. Safari'de <b>Paylaş (⬆️)</b> simgesine dokun.<br>2. <b>Ana Ekrana Ekle</b> seçeneğine dokun.<br>3. <b>Ekle</b>'ye bas — artık çevrimdışı uygulama hazır!",
+    desktop_install_hint: "Chrome/Edge adres çubuğundaki Kur (⊕) simgesinden tek tıkla kurabilirsin."
+  }
+};
+
+/* ---------- State & Persistence ---------- */
+const STORAGE_KEY = "salman_pwa_v3_state";
+function defaultState() {
+  return {
+    onboarded: false,
+    uiLang: "en",
+    targetLang: "fa",
+    dark: false,
+    showTranslit: true,
+    unlockAll: false,
+    dailyGoal: 50,
+    progress: {
+      fa: { xp: 0, todayXp: 0, streak: 1, hearts: 5, completedLessons: [], masteredLetters: [], leitner: {} },
+      ar: { xp: 0, todayXp: 0, streak: 1, hearts: 5, completedLessons: [], masteredLetters: [], leitner: {} }
+    }
+  };
+}
+let state = loadState();
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!raw || !raw.progress || !raw.progress.fa || !raw.progress.ar) return defaultState();
+    return Object.assign(defaultState(), raw);
+  } catch { return defaultState(); }
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function curProg() { return state.progress[state.targetLang]; }
+function curData() { return CURRICULUM[state.targetLang]; }
+function t(key) { return (I18N[state.uiLang] && I18N[state.uiLang][key]) || I18N.en[key] || key; }
+
+/* ---------- Musical Web Audio SFX (Pleasant Chime "جینگ" & Soft Buzz "دِد") ---------- */
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function sfxCorrect() {
+  try {
+    const ctx = getAudioCtx();
+    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6 sparkling harp
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.055);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.055);
+      gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + i * 0.055 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.055 + 0.34);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.055);
+      osc.stop(ctx.currentTime + i * 0.055 + 0.36);
+    });
+  } catch {}
+}
+function sfxWrong() {
+  try {
+    const ctx = getAudioCtx();
+    [195, 155].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.11);
+      filter.type = "lowpass"; filter.frequency.value = 380;
+      gain.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.11 + 0.18);
+      osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.11);
+      osc.stop(ctx.currentTime + i * 0.11 + 0.2);
+    });
+  } catch {}
+}
+function sfxFanfare() {
+  try {
+    const ctx = getAudioCtx();
+    [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.42);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.45);
+    });
+  } catch {}
+}
+
+/* ---------- Offline MP3 Audio Engine (Zero Latency, Zero API Key, Zero VPN!) ---------- */
+const mp3Cache = new Map();
+let activeAudio = null;
+let mp3PackDetected = null; // null = checking, true = local MP3s ready, false = fallback speech
+
+async function checkMp3Pack() {
+  try {
+    const res = await fetch("./audio/fa/fa_w_01.mp3", { method: "HEAD" });
+    mp3PackDetected = res.ok;
+  } catch {
+    mp3PackDetected = false;
+  }
+  updateAudioStatusUI();
+}
+function updateAudioStatusUI() {
+  const txt = mp3PackDetected === true
+    ? "✅ Offline MP3 Pack Active (148 native Persian & Arabic tracks)"
+    : "⚡ Web Speech fallback active — deploy via GitHub Actions or run scripts/generate_audio.py for 148 neural MP3s.";
+  const el1 = document.getElementById("railAudioStatus");
+  const el2 = document.getElementById("offlineBadgeSide");
+  if (el1) el1.textContent = txt;
+  if (el2) el2.textContent = mp3PackDetected ? "🟢 100% Offline MP3 Ready" : "🟡 Run Audio Builder for MP3s";
+}
+
+function playAudio(audioId, fallbackText, lang = state.targetLang, slow = false, btnEl = null) {
+  return new Promise((resolve) => {
+    if (activeAudio) { try { activeAudio.pause(); activeAudio.currentTime = 0; } catch {} activeAudio = null; }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    document.querySelectorAll(".spk-btn.playing").forEach(b => b.classList.remove("playing"));
+    if (btnEl) btnEl.classList.add("playing");
+
+    const done = () => { if (btnEl) btnEl.classList.remove("playing"); resolve(); };
+    const url = `./audio/${lang}/${audioId}.mp3`;
+
+    const playFallbackSpeech = () => {
+      if (!("speechSynthesis" in window)) { done(); return; }
+      const u = new SpeechSynthesisUtterance(fallbackText);
+      u.lang = lang === "fa" ? "fa-IR" : "ar-SA";
+      u.rate = slow ? 0.65 : 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang.toLowerCase().startsWith(lang));
+      if (match) u.voice = match;
+      u.onend = done; u.onerror = done;
+      window.speechSynthesis.speak(u);
+    };
+
+    try {
+      let aud = mp3Cache.get(url);
+      if (!aud) {
+        aud = new Audio(url);
+        aud.preload = "auto";
+        mp3Cache.set(url, aud);
+      }
+      activeAudio = aud;
+      aud.currentTime = 0;
+      aud.playbackRate = slow ? 0.72 : 1.0;
+      aud.onended = done;
+      aud.onerror = () => { mp3Cache.delete(url); playFallbackSpeech(); };
+      const p = aud.play();
+      if (p && p.catch) p.catch(() => playFallbackSpeech());
+    } catch {
+      playFallbackSpeech();
+    }
+  });
+}
+
+/* ---------- Confetti Burst ---------- */
+function fireConfetti() {
+  const c = document.getElementById("confettiCanvas");
+  const ctx = c.getContext("2d");
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ["#0d9488", "#f59e0b", "#10b981", "#ec4899", "#3b82f6"];
+  const parts = Array.from({ length: 75 }, () => ({
+    x: c.width / 2 + (Math.random() - 0.5) * 160, y: c.height * 0.45,
+    vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 13 - 4,
+    size: Math.random() * 7 + 4, col: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3
+  }));
+  let frames = 0;
+  function step() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    parts.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+    });
+    if (++frames < 85) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  step();
+}
+
+/* ---------- Salman Mascot SVG ---------- */
+function mascotSVG(size = 44) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#065f6a"/></linearGradient></defs>
+    <rect width="100" height="100" rx="24" fill="url(#sg)"/>
+    <circle cx="50" cy="50" r="41" fill="none" stroke="#f5c242" stroke-width="2.5" stroke-opacity=".65"/>
+    <polygon points="27,44 24,20 43,32" fill="#fff8eb"/>
+    <polygon points="73,44 76,20 57,32" fill="#fff8eb"/>
+    <polygon points="29,40 27.5,25 39,33" fill="#fdbaba"/>
+    <polygon points="71,40 72.5,25 61,33" fill="#fdbaba"/>
+    <ellipse cx="50" cy="54" rx="28" ry="25" fill="#fff8eb"/>
+    <polygon points="50,31 54.5,35.5 50,40 45.5,35.5" fill="#f59e0b"/>
+    <circle cx="31" cy="58" r="4.5" fill="#fda4af" opacity=".6"/>
+    <circle cx="69" cy="58" r="4.5" fill="#fda4af" opacity=".6"/>
+    <g class="mascot-eye"><circle cx="39" cy="50" r="5" fill="#0f172a"/><circle cx="37.5" cy="48.5" r="1.7" fill="#fff"/></g>
+    <g class="mascot-eye"><circle cx="61" cy="50" r="5" fill="#0f172a"/><circle cx="59.5" cy="48.5" r="1.7" fill="#fff"/></g>
+    <polygon points="47,57 53,57 50,60.5" fill="#f472b6"/>
+    <path d="M40,63 Q45,68 50,63 Q55,68 60,63" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="30" y="76" width="40" height="10" rx="5" fill="#f59e0b"/>
+  </svg>`;
+}
+
+/* ---------- Direct One-Click PWA Install ---------- */
+let deferredInstallPrompt = null;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  updateInstallButtons();
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  updateInstallButtons(true);
+});
+
+function updateInstallButtons(justInstalled = false) {
+  const btns = [document.getElementById("topInstallBtn"), document.getElementById("sideInstallBtn")];
+  btns.forEach(b => {
+    if (!b) return;
+    if (isStandalone || justInstalled) {
+      b.innerHTML = `✅ ${t("installed")}`;
+      b.disabled = true;
+      b.style.opacity = "0.7";
+    }
+  });
+}
+
+async function triggerDirectInstall() {
+  if (deferredInstallPrompt) {
+    // Direct native browser install dialog — ZERO modal detour!
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    if (choice.outcome === "accepted") {
+      deferredInstallPrompt = null;
+      sfxCorrect();
+      updateInstallButtons(true);
+    }
+    return;
+  }
+  if (isIOS) {
+    openModal(`
+      <h3>📲 ${t("ios_install_title")}</h3>
+      <p style="line-height:1.7;color:var(--muted);font-size:14.5px;">${t("ios_install_steps")}</p>
+      <button class="btn-3d" style="width:100%;margin-top:10px;" onclick="closeModal()">OK</button>
+    `);
+  } else {
+    openModal(`
+      <h3>📲 ${t("install_app")}</h3>
+      <p style="line-height:1.65;color:var(--muted);font-size:14.5px;">${t("desktop_install_hint")}</p>
+      <button class="btn-3d" style="width:100%;margin-top:10px;" onclick="closeModal()">OK</button>
+    `);
+  }
+}
+
+/* ---------- Modal Helpers ---------- */
+function openModal(html) {
+  const root = document.getElementById("modalRoot");
+  root.innerHTML = `<div class="modal-box" onclick="event.stopPropagation()">${html}</div>`;
+  root.classList.remove("hidden");
+  root.onclick = closeModal;
+}
+function closeModal() { document.getElementById("modalRoot").classList.add("hidden"); }
+
+/* ---------- Language Switcher Modal ---------- */
+function openLanguageModal() {
+  const uiOpts = [
+    { id: "en", flag: "🇬🇧", name: "English" },
+    { id: "de", flag: "🇩🇪", name: "Deutsch" },
+    { id: "tr", flag: "🇹🇷", name: "Türkçe" }
+  ];
+  const tgtOpts = [
+    { id: "fa", flag: "🇮🇷", name: "فارسی (Persian)" },
+    { id: "ar", flag: "🇸🇦", name: "العربية (Arabic)" }
+  ];
+  let selUi = state.uiLang, selTgt = state.targetLang;
+  const renderM = () => {
+    openModal(`
+      <div style="text-align:center;margin-bottom:10px;">${mascotSVG(62)}</div>
+      <h3 style="text-align:center;">${I18N[selUi].choose_langs}</h3>
+      <div style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px;">${I18N[selUi].i_speak}</div>
+      <div class="choice-grid">
+        ${uiOpts.map(o => `<button class="choice-card ${selUi===o.id?"active":""}" data-pick-ui="${o.id}"><div style="font-size:24px;">${o.flag}</div><div style="font-size:13px;margin-top:4px;">${o.name}</div></button>`).join("")}
+      </div>
+      <div style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px;">${I18N[selUi].i_want_learn}</div>
+      <div class="choice-grid two">
+        ${tgtOpts.map(o => `<button class="choice-card ${selTgt===o.id?"active":""}" data-pick-tgt="${o.id}"><div style="font-size:26px;">${o.flag}</div><div style="font-size:14px;margin-top:4px;">${o.name}</div></button>`).join("")}
+      </div>
+      <button class="btn-3d" style="width:100%;" id="confirmLangBtn">${I18N[selUi].save_continue}</button>
+    `);
+    document.querySelectorAll("[data-pick-ui]").forEach(b => b.onclick = () => { selUi = b.dataset.pickUi; renderM(); });
+    document.querySelectorAll("[data-pick-tgt]").forEach(b => b.onclick = () => { selTgt = b.dataset.pickTgt; renderM(); });
+    document.getElementById("confirmLangBtn").onclick = () => {
+      state.uiLang = selUi; state.targetLang = selTgt; state.onboarded = true;
+      saveState(); closeModal(); activeLetterIdx = 0; activeDialogueIdx = 0; renderAll();
+    };
+  };
+  renderM();
+}
+
+/* ---------- Tab Navigation ---------- */
+let currentTab = "learn";
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  ["learn", "dialogues", "write", "practice", "profile"].forEach(id => {
+    document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+  });
+  if (tab === "write") setTimeout(() => { initWriteStudio(); playLetterTutorial(); }, 50);
+  if (tab === "practice") renderPractice();
+  if (tab === "dialogues") renderDialogues();
+  if (tab === "profile") renderProfile();
+}
+
+/* ========================================================================
+   1. LEARN TAB (S-CURVE SKILL PATH + 5-MODE INTERACTIVE LESSON PLAYER)
+   ======================================================================== */
+function renderLearn() {
+  const d = curData();
+  const prog = curProg();
+  const offsets = [0, -54, 0, 54];
+  let html = "";
+  let globalLessonIdx = 0;
+
+  d.units.forEach((u, uIdx) => {
+    const unitWords = d.words.filter(w => w.unit === u.id);
+    const lessons = [
+      { id: `${state.targetLang}_u${u.id}_l1`, icon: "🌱", label: `${t("lesson_vocab")} 1`, words: unitWords.slice(0, 4) },
+      { id: `${state.targetLang}_u${u.id}_l2`, icon: "🌿", label: `${t("lesson_vocab")} 2`, words: unitWords.slice(4, 8) },
+      { id: `${state.targetLang}_u${u.id}_q`,  icon: "🏆", label: t("unit_quiz"), words: unitWords, isQuiz: true }
+    ];
+
+    html += `
+      <div class="unit-banner" style="background:linear-gradient(135deg, ${u.color}, #0f172a);">
+        <div>
+          <h2>${u.icon} ${u.title[state.uiLang]}</h2>
+          <p>${u.desc[state.uiLang]}</p>
+        </div>
+        <button class="guide-btn" onclick="openGuidebook(${u.id})">📖 ${t("guidebook")}</button>
+      </div>
+      <div class="path-nodes">
+    `;
+
+    lessons.forEach((les, lIdx) => {
+      const done = prog.completedLessons.includes(les.id);
+      const prevDone = globalLessonIdx === 0 || prog.completedLessons.includes(getLessonIdByGlobalIndex(globalLessonIdx - 1));
+      const unlocked = state.unlockAll || done || prevDone;
+      const dx = offsets[(uIdx * 3 + lIdx) % offsets.length];
+      html += `
+        <div class="node-wrap" style="transform:translateX(${dx}px);">
+          <button class="node-btn ${done?"done":""} ${unlocked?"":"locked"}" style="background:${u.color};"
+            ${unlocked ? `onclick="startLesson('${les.id}', ${u.id}, ${lIdx})"` : `onclick="sfxWrong()"`}>
+            ${unlocked ? les.icon : "🔒"}
+          </button>
+          <div class="node-lbl">${les.label}</div>
+        </div>
+      `;
+      globalLessonIdx++;
+    });
+    html += `</div>`;
+  });
+
+  document.getElementById("tab-learn").innerHTML = html;
+}
+
+function getLessonIdByGlobalIndex(idx) {
+  const u = Math.floor(idx / 3), l = idx % 3;
+  return `${state.targetLang}_u${u}_${l === 2 ? "q" : "l" + (l + 1)}`;
+}
+
+function openGuidebook(unitId) {
+  const d = curData();
+  const u = d.units.find(x => x.id === unitId);
+  const words = d.words.filter(w => w.unit === unitId);
+  openModal(`
+    <h3>${u.icon} ${u.title[state.uiLang]}</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      ${words.map(w => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface2);border:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="spk-btn" onclick="playAudio('${w.audioId}','${esc(w.text)}','${state.targetLang}',false,this)">🔊</button>
+            <button class="spk-btn slow" onclick="playAudio('${w.audioId}','${esc(w.text)}','${state.targetLang}',true,this)">🐢</button>
+          </div>
+          <div style="text-align:right;flex:1;">
+            <div class="rtl" style="font-size:20px;font-weight:800;">${w.text}</div>
+            ${state.showTranslit ? `<div style="font-size:12px;color:var(--primary);font-weight:700;">${w.tr}</div>` : ""}
+            <div style="font-size:13px;color:var(--muted);">${w.mean[state.uiLang]}</div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+    <button class="btn-3d" style="width:100%;margin-top:14px;" onclick="closeModal()">OK</button>
+  `);
+}
+
+/* ---------- 5-Mode Interactive Lesson Player ---------- */
+let lessonState = null;
+
+function startLesson(lessonId, unitId, lIdx) {
+  const prog = curProg();
+  if (prog.hearts <= 0) {
+    sfxWrong();
+    switchTab("practice");
+    return;
+  }
+  const d = curData();
+  const allWords = d.words;
+  const unitWords = d.words.filter(w => w.unit === unitId);
+  const targetWords = lIdx === 0 ? unitWords.slice(0, 4) : lIdx === 1 ? unitWords.slice(4, 8) : unitWords;
+
+  const qs = [];
+  // Build varied interactive exercises: Multiple Choice, Listening, Reverse MC, Match Pairs, Word Order
+  targetWords.slice(0, 4).forEach((w, idx) => {
+    const distractors = shuffle(allWords.filter(x => x.audioId !== w.audioId)).slice(0, 3);
+    if (idx % 2 === 0) {
+      qs.push({ type: "mc", word: w, options: shuffle([w, ...distractors]) });
+    } else {
+      qs.push({ type: "listen", word: w, options: shuffle([w, ...distractors]) });
+    }
+  });
+  // Match pairs exercise
+  const pairWords = shuffle(targetWords).slice(0, 4);
+  qs.push({ type: "match", pairs: pairWords });
+  // Sentence / multi-word builder if available, otherwise reverse MC
+  const multi = targetWords.find(w => w.text.trim().split(/\s+/).length >= 2);
+  if (multi) {
+    qs.push({ type: "build", word: multi, tokens: shuffle(multi.text.trim().split(/\s+/)) });
+  } else {
+    const w = targetWords[0];
+    const distractors = shuffle(allWords.filter(x => x.audioId !== w.audioId)).slice(0, 3);
+    qs.push({ type: "mc_rev", word: w, options: shuffle([w, ...distractors]) });
+  }
+
+  lessonState = {
+    lessonId, qs, idx: 0, earnedXp: 0, selected: null, checked: false, isCorrect: false,
+    builtTokens: [], matchLeft: null, matchRight: null, matchedIds: new Set()
+  };
+  document.getElementById("lessonOverlay").classList.remove("hidden");
+  renderLessonStep();
+}
+
+function renderLessonStep() {
+  const ov = document.getElementById("lessonOverlay");
+  const st = lessonState;
+  const prog = curProg();
+
+  if (st.idx >= st.qs.length) {
+    // Celebration screen!
+    sfxFanfare();
+    fireConfetti();
+    const bonus = 25;
+    prog.xp += bonus;
+    prog.todayXp += bonus;
+    if (st.lessonId && !prog.completedLessons.includes(st.lessonId)) prog.completedLessons.push(st.lessonId);
+    saveState();
+    renderHeader(); renderLearn();
+    ov.innerHTML = `
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:14px;">
+        ${mascotSVG(98)}
+        <h1 style="margin:0;font-size:30px;color:var(--primary);">${t("lesson_complete")}</h1>
+        <div class="card" style="min-width:240px;">
+          <div style="font-size:13px;font-weight:800;color:var(--muted);">${t("earned_xp")}</div>
+          <div style="font-size:36px;font-weight:900;color:var(--gold);">+${bonus} XP ⚡</div>
+        </div>
+        <button class="btn-3d" style="min-width:240px;" onclick="closeLesson()">${t("back_path")}</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = st.qs[st.idx];
+  const pct = Math.round((st.idx / st.qs.length) * 100);
+  let body = "";
+
+  if (q.type === "mc" || q.type === "mc_rev") {
+    const isRev = q.type === "mc_rev";
+    body = `
+      <div class="q-prompt">${t("pick_meaning")}</div>
+      <div class="q-card">
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;">
+          <button class="spk-btn" onclick="playAudio('${q.word.audioId}','${esc(q.word.text)}','${state.targetLang}',false,this)">🔊</button>
+          <button class="spk-btn slow" onclick="playAudio('${q.word.audioId}','${esc(q.word.text)}','${state.targetLang}',true,this)">🐢</button>
+        </div>
+        <div class="${isRev ? "" : "rtl"}" style="font-size:${isRev ? 24 : 34}px;font-weight:900;">${isRev ? q.word.mean[state.uiLang] : q.word.text}</div>
+        ${!isRev && state.showTranslit ? `<div style="color:var(--primary);font-weight:700;margin-top:4px;">${q.word.tr}</div>` : ""}
+      </div>
+      <div class="opt-grid">
+        ${q.options.map((opt, i) => {
+          let cls = st.selected === i ? "selected" : "";
+          if (st.checked) {
+            if (opt.audioId === q.word.audioId) cls = "correct";
+            else if (st.selected === i) cls = "wrong";
+          }
+          return `<button class="opt-btn ${cls} ${isRev ? "rtl" : ""}" ${st.checked?"disabled":""} onclick="selectLessonOpt(${i})">
+            ${isRev ? opt.text : opt.mean[state.uiLang]}
+          </button>`;
+        }).join("")}
+      </div>
+    `;
+  } else if (q.type === "listen") {
+    body = `
+      <div class="q-prompt">${t("listen_pick")}</div>
+      <div class="q-card" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div style="display:flex;gap:12px;">
+          <button class="btn-3d" id="autoListenBtn" onclick="playAudio('${q.word.audioId}','${esc(q.word.text)}','${state.targetLang}',false,this)">🔊 ${t("listen")}</button>
+          <button class="btn-3d gold" onclick="playAudio('${q.word.audioId}','${esc(q.word.text)}','${state.targetLang}',true,this)">🐢 0.7x</button>
+        </div>
+      </div>
+      <div class="opt-grid">
+        ${q.options.map((opt, i) => {
+          let cls = st.selected === i ? "selected" : "";
+          if (st.checked) {
+            if (opt.audioId === q.word.audioId) cls = "correct";
+            else if (st.selected === i) cls = "wrong";
+          }
+          return `<button class="opt-btn ${cls}" ${st.checked?"disabled":""} onclick="selectLessonOpt(${i})">
+            <div class="rtl" style="font-size:21px;">${opt.text}</div>
+            ${state.showTranslit ? `<div style="font-size:12px;color:var(--muted);margin-top:2px;">${opt.tr}</div>` : ""}
+          </button>`;
+        }).join("")}
+      </div>
+    `;
+  } else if (q.type === "build") {
+    body = `
+      <div class="q-prompt">${t("build_phrase")}</div>
+      <div class="q-card">
+        <div style="font-size:22px;font-weight:900;margin-bottom:8px;">${q.word.mean[state.uiLang]}</div>
+        <button class="spk-btn" onclick="playAudio('${q.word.audioId}','${esc(q.word.text)}','${state.targetLang}',false,this)">🔊</button>
+      </div>
+      <div class="word-bank rtl" id="answerBank">
+        ${st.builtTokens.map((tok, i) => `<button class="chip" ${st.checked?"disabled":""} onclick="removeBuiltTok(${i})">${tok}</button>`).join("") || `<span style="color:var(--muted);font-size:13px;">...</span>`}
+      </div>
+      <div class="word-bank rtl" style="background:transparent;border:none;">
+        ${q.tokens.map((tok, i) => {
+          const usedCount = st.builtTokens.filter(x => x === tok).length;
+          const availBefore = q.tokens.slice(0, i).filter(x => x === tok).length;
+          const isUsed = usedCount > availBefore;
+          return `<button class="chip" style="${isUsed?"opacity:.25;pointer-events:none;":""}" ${st.checked?"disabled":""} onclick="addBuiltTok('${esc(tok)}')">${tok}</button>`;
+        }).join("")}
+      </div>
+    `;
+  } else if (q.type === "match") {
+    if (!q.leftList) { q.leftList = shuffle([...q.pairs]); q.rightList = shuffle([...q.pairs]); }
+    body = `
+      <div class="q-prompt">${t("match_pairs")}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${q.leftList.map(w => {
+            const done = st.matchedIds.has(w.audioId);
+            const sel = st.matchLeft === w.audioId;
+            return `<button class="opt-btn rtl ${done?"correct":sel?"selected":""}" ${done?"disabled":""}
+              onclick="pickMatch('L','${w.audioId}','${esc(w.text)}')">${w.text}</button>`;
+          }).join("")}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${q.rightList.map(w => {
+            const done = st.matchedIds.has(w.audioId);
+            const sel = st.matchRight === w.audioId;
+            return `<button class="opt-btn ${done?"correct":sel?"selected":""}" ${done?"disabled":""}
+              onclick="pickMatch('R','${w.audioId}','')">${w.mean[state.uiLang]}</button>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  const canCheck = (q.type === "match") ? (st.matchedIds.size === q.pairs.length)
+    : (q.type === "build") ? (st.builtTokens.length > 0)
+    : (st.selected !== null);
+
+  ov.innerHTML = `
+    <div class="lesson-head">
+      <button style="font-size:22px;font-weight:900;" onclick="closeLesson()">✕</button>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="stat-pill">❤️ ${prog.hearts}</div>
+    </div>
+    <div class="lesson-body">${body}</div>
+    <div class="lesson-foot ${st.checked ? (st.isCorrect ? "ok" : "err") : ""}">
+      <div class="lesson-foot-in">
+        <div style="font-weight:800;font-size:15px;">
+          ${st.checked ? (st.isCorrect ? `✅ ${t("correct_msg")}` : `❌ ${t("wrong_msg")} <span class="rtl">${q.word ? q.word.text + " — " + q.word.mean[state.uiLang] : ""}</span>`) : ""}
+        </div>
+        ${!st.checked
+          ? `<button class="btn-3d" ${canCheck?"":"disabled style='opacity:.45;'"} onclick="checkLessonAnswer()">${t("check")}</button>`
+          : `<button class="btn-3d ${st.isCorrect?"":"rose"}" onclick="nextLessonStep()">${t("continue_btn")}</button>`
+        }
+      </div>
+    </div>
+  `;
+
+  if (q.type === "listen" && !st.checked && !q._autoPlayed) {
+    q._autoPlayed = true;
+    setTimeout(() => playAudio(q.word.audioId, q.word.text, state.targetLang, false), 220);
+  }
+}
+
+function selectLessonOpt(i) {
+  lessonState.selected = i;
+  const q = lessonState.qs[lessonState.idx];
+  if (q.type === "listen" || q.type === "mc_rev") {
+    const opt = q.options[i];
+    playAudio(opt.audioId, opt.text, state.targetLang, false);
+  }
+  renderLessonStep();
+}
+function addBuiltTok(tok) { lessonState.builtTokens.push(tok); renderLessonStep(); }
+function removeBuiltTok(i) { lessonState.builtTokens.splice(i, 1); renderLessonStep(); }
+function pickMatch(side, id, txt) {
+  const st = lessonState;
+  if (side === "L") { st.matchLeft = id; playAudio(id, txt, state.targetLang, false); }
+  else st.matchRight = id;
+  if (st.matchLeft && st.matchRight) {
+    if (st.matchLeft === st.matchRight) {
+      st.matchedIds.add(st.matchLeft);
+      sfxCorrect();
+    } else {
+      sfxWrong();
+    }
+    st.matchLeft = null; st.matchRight = null;
+  }
+  renderLessonStep();
+}
+function checkLessonAnswer() {
+  const st = lessonState;
+  const q = st.qs[st.idx];
+  let ok = false;
+  if (q.type === "match") ok = st.matchedIds.size === q.pairs.length;
+  else if (q.type === "build") ok = st.builtTokens.join(" ") === q.word.text.trim();
+  else ok = q.options[st.selected].audioId === q.word.audioId;
+
+  st.checked = true; st.isCorrect = ok;
+  if (ok) {
+    sfxCorrect();
+  } else {
+    sfxWrong();
+    curProg().hearts = Math.max(0, curProg().hearts - 1);
+    saveState(); renderHeader();
+  }
+  renderLessonStep();
+}
+function nextLessonStep() {
+  lessonState.idx++;
+  lessonState.selected = null;
+  lessonState.checked = false;
+  lessonState.builtTokens = [];
+  lessonState.matchedIds = new Set();
+  renderLessonStep();
+}
+function closeLesson() { document.getElementById("lessonOverlay").classList.add("hidden"); }
+
+/* ========================================================================
+   2. DIALOGUES TAB (REAL-LIFE CONVERSATIONS)
+   ======================================================================== */
+let activeDialogueIdx = 0;
+function renderDialogues() {
+  const dlgs = curData().dialogues;
+  if (activeDialogueIdx >= dlgs.length) activeDialogueIdx = 0;
+  const cur = dlgs[activeDialogueIdx];
+
+  document.getElementById("tab-dialogues").innerHTML = `
+    <div class="dlg-tabs">
+      ${dlgs.map((d, i) => `<button class="dlg-tab ${i===activeDialogueIdx?"active":""}" onclick="activeDialogueIdx=${i};renderDialogues();">${d.icon} ${d.title[state.uiLang]}</button>`).join("")}
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;">
+      <h2 style="margin:0;font-size:20px;">${cur.icon} ${cur.title[state.uiLang]}</h2>
+      <button class="btn-3d btn-sm" id="playAllDlgBtn" onclick="playAllDialogue()">▶️ ${t("play_all")}</button>
+    </div>
+    <div class="chat-list">
+      ${cur.lines.map((ln, idx) => `
+        <div class="chat-row ${ln.speaker}">
+          <div class="chat-avatar">${ln.speaker === "A" ? "🐱" : "🧑‍🤝‍🧑"}</div>
+          <div class="chat-bubble">
+            <div class="chat-top">
+              <span class="chat-name rtl">${ln.name}</span>
+              <div style="display:flex;gap:6px;">
+                <button class="spk-btn" id="dlgBtn_${idx}" onclick="playAudio('${ln.audioId}','${esc(ln.text)}','${state.targetLang}',false,this)">🔊</button>
+                <button class="spk-btn slow" onclick="playAudio('${ln.audioId}','${esc(ln.text)}','${state.targetLang}',true,this)">🐢</button>
+              </div>
+            </div>
+            <div class="chat-native rtl">${ln.text}</div>
+            ${state.showTranslit ? `<div class="chat-tr">${ln.tr}</div>` : ""}
+            <div class="chat-mean">${ln.mean[state.uiLang]}</div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+async function playAllDialogue() {
+  const cur = curData().dialogues[activeDialogueIdx];
+  for (let i = 0; i < cur.lines.length; i++) {
+    const ln = cur.lines[i];
+    const btn = document.getElementById("dlgBtn_" + i);
+    await playAudio(ln.audioId, ln.text, state.targetLang, false, btn);
+    await new Promise(r => setTimeout(r, 320));
+  }
+}
+
+/* ========================================================================
+   3. WRITE TAB — GUIDED HANDWRITING STUDIO WITH ANIMATED TUTORIAL & VALIDATION
+   ======================================================================== */
+let activeLetterIdx = 0;
+let userStrokes = [];
+let drawing = false;
+let curStroke = [];
+let demoAnimId = null;
+
+function renderWriteShell() {
+  const letters = curData().letters;
+  if (activeLetterIdx >= letters.length) activeLetterIdx = 0;
+  const L = letters[activeLetterIdx];
+  const mastered = curProg().masteredLetters;
+
+  document.getElementById("tab-write").innerHTML = `
+    <div class="write-layout">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:16px;">${curData().flag} ${curData().nativeName} (${letters.length})</strong>
+          <span style="font-size:12.5px;color:var(--primary);font-weight:800;">★ ${mastered.length}/${letters.length}</span>
+        </div>
+        <div class="letter-grid">
+          ${letters.map((it, idx) => `
+            <button class="l-tile ${idx===activeLetterIdx?"active":""} ${mastered.includes(it.audioId)?"mastered":""}"
+              onclick="selectLetter(${idx})">
+              <div class="ch">${it.char}</div>
+              <div class="sd">${it.sound}</div>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <div class="rtl" style="font-size:32px;font-weight:900;line-height:1.1;">${L.char} <span style="font-size:20px;color:var(--primary);">(${L.name})</span></div>
+            <div style="font-size:13px;color:var(--muted);font-weight:700;">Sound: ${L.sound} ${L.nonConn ? `· <span style="color:var(--gold-dark);">⚠️ ${t("non_connector")}</span>` : ""}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="spk-btn" onclick="playAudio('${L.audioId}','${esc(L.tts)}','${state.targetLang}',false,this)">🔊</button>
+            <button class="spk-btn slow" onclick="playAudio('${L.audioId}','${esc(L.tts)}','${state.targetLang}',true,this)">🐢</button>
+          </div>
+        </div>
+
+        <div class="forms-bar">
+          ${[t("isolated"), t("initial"), t("medial"), t("final")].map((lbl, i) => `
+            <div class="form-box"><div class="fch">${L.forms[i]}</div><div class="flb">${lbl}</div></div>
+          `).join("")}
+        </div>
+
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="drawCanvas" width="340" height="340"></canvas>
+        </div>
+        <div class="write-feedback" id="writeFeedback">${t("stroke_prompt")}</div>
+
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn-3d btn-sm gold" onclick="playLetterTutorial()">▶️ ${t("replay_demo")}</button>
+          <button class="btn-3d btn-sm ghost" onclick="clearWritingPad()">🧹 ${t("clear_pad")}</button>
+        </div>
+      </div>
+    </div>
+  `;
+  initWriteStudio();
+}
+
+function selectLetter(idx) {
+  activeLetterIdx = idx;
+  userStrokes = [];
+  renderWriteShell();
+  const L = curData().letters[idx];
+  playAudio(L.audioId, L.tts, state.targetLang, false);
+  setTimeout(playLetterTutorial, 120);
+}
+
+function initWriteStudio() {
+  const canvas = document.getElementById("drawCanvas");
+  if (!canvas) return;
+  drawGuidesOnly();
+
+  const getPt = (e) => {
+    const r = canvas.getBoundingClientRect();
+    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return [((cx - r.left) / r.width) * 100, ((cy - r.top) / r.height) * 100];
+  };
+
+  canvas.onpointerdown = (e) => {
+    cancelAnimationFrame(demoAnimId);
+    canvas.setPointerCapture(e.pointerId);
+    drawing = true;
+    curStroke = [getPt(e)];
+    redrawWriteCanvas();
+  };
+  canvas.onpointermove = (e) => {
+    if (!drawing) return;
+    curStroke.push(getPt(e));
+    redrawWriteCanvas();
+  };
+  canvas.onpointerup = () => {
+    if (!drawing) return;
+    drawing = false;
+    validateDrawnStroke(curStroke);
+    curStroke = [];
+  };
+}
+
+function drawGuidesOnly(animProgress = null) {
+  const canvas = document.getElementById("drawCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const L = curData().letters[activeLetterIdx];
+  const sc = (p) => [p[0] / 100 * W, p[1] / 100 * H];
+
+  ctx.clearRect(0, 0, W, H);
+  // Subtle baseline grid
+  ctx.strokeStyle = state.dark ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)";
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(0, H * 0.65); ctx.lineTo(W, H * 0.65);
+  ctx.moveTo(W * 0.5, 0); ctx.lineTo(W * 0.5, H);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Ghost watermark character
+  ctx.save();
+  ctx.fillStyle = state.dark ? "rgba(255,255,255,0.07)" : "rgba(13,148,136,0.09)";
+  ctx.font = "bold 200px Tahoma, Arial";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(L.char, W / 2, H * 0.53);
+  ctx.restore();
+
+  // Stroke dashed guide paths + green numbered start dots
+  L.strokes.forEach((st, sIdx) => {
+    const isDot = st.length === 2 && Math.hypot(st[1][0]-st[0][0], st[1][1]-st[0][1]) < 4;
+    if (isDot) {
+      const [x, y] = sc(st[0]);
+      ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(13,148,136,0.28)"; ctx.fill();
+      return;
+    }
+    ctx.save();
+    ctx.strokeStyle = "rgba(13,148,136,0.38)";
+    ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.setLineDash([7, 8]);
+    ctx.beginPath();
+    st.forEach((pt, i) => { const [x, y] = sc(pt); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+    ctx.stroke();
+    ctx.restore();
+
+    // Start dot + number
+    const [sx, sy] = sc(st[0]);
+    ctx.beginPath(); ctx.arc(sx, sy, 10, 0, Math.PI * 2);
+    ctx.fillStyle = "#10b981"; ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(String(sIdx + 1), sx, sy + 0.5);
+
+    // Direction arrow near start
+    if (st.length >= 2) {
+      const [nx, ny] = sc(st[1]);
+      const ang = Math.atan2(ny - sy, nx - sx);
+      const ax = sx + Math.cos(ang) * 20, ay = sy + Math.sin(ang) * 20;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(ax - 7 * Math.cos(ang - 0.5), ay - 7 * Math.sin(ang - 0.5));
+      ctx.lineTo(ax - 7 * Math.cos(ang + 0.5), ay - 7 * Math.sin(ang + 0.5));
+      ctx.closePath(); ctx.fillStyle = "#059669"; ctx.fill();
+    }
+  });
+
+  // Animated Demo Brush overlay
+  if (animProgress !== null) {
+    const main = L.strokes[0];
+    if (main && main.length >= 2) {
+      const segs = main.length - 1;
+      const totalPos = animProgress * segs;
+      const segIdx = Math.min(segs - 1, Math.floor(totalPos));
+      const localT = totalPos - segIdx;
+      ctx.save();
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath();
+      const [x0, y0] = sc(main[0]); ctx.moveTo(x0, y0);
+      for (let i = 1; i <= segIdx; i++) { const [x, y] = sc(main[i]); ctx.lineTo(x, y); }
+      const pA = main[segIdx], pB = main[segIdx + 1];
+      const cx = (pA[0] + (pB[0] - pA[0]) * localT) / 100 * W;
+      const cy = (pA[1] + (pB[1] - pA[1]) * localT) / 100 * H;
+      ctx.lineTo(cx, cy); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fillStyle = "#d97706"; ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+function redrawWriteCanvas() {
+  drawGuidesOnly();
+  const canvas = document.getElementById("drawCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const drawPts = (pts, color) => {
+    if (pts.length < 2) return;
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    pts.forEach((p, i) => { const x = p[0] / 100 * W, y = p[1] / 100 * H; i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+    ctx.stroke(); ctx.restore();
+  };
+  userStrokes.forEach(s => drawPts(s, "#0d9488"));
+  drawPts(curStroke, "#14b8a6");
+}
+
+function playLetterTutorial() {
+  cancelAnimationFrame(demoAnimId);
+  let start = null;
+  const dur = 1250;
+  function tick(ts) {
+    if (!start) start = ts;
+    const p = Math.min(1, (ts - start) / dur);
+    drawGuidesOnly(p);
+    if (p < 1) demoAnimId = requestAnimationFrame(tick);
+    else setTimeout(() => redrawWriteCanvas(), 250);
+  }
+  demoAnimId = requestAnimationFrame(tick);
+}
+
+function clearWritingPad() {
+  userStrokes = [];
+  const fr = document.getElementById("canvasFrame");
+  const fb = document.getElementById("writeFeedback");
+  if (fr) fr.className = "canvas-frame";
+  if (fb) { fb.className = "write-feedback"; fb.textContent = t("stroke_prompt"); }
+  redrawWriteCanvas();
+}
+
+function validateDrawnStroke(pts) {
+  const L = curData().letters[activeLetterIdx];
+  const ref = L.strokes[0];
+  const fr = document.getElementById("canvasFrame");
+  const fb = document.getElementById("writeFeedback");
+
+  // Compute drawn path length
+  let len = 0;
+  for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]);
+  if (len < 16) {
+    sfxWrong();
+    fr.className = "canvas-frame err";
+    fb.className = "write-feedback err";
+    fb.textContent = "⚠️ " + t("stroke_short");
+    redrawWriteCanvas();
+    return;
+  }
+
+  // Direction check: compare start->end vector & start proximity against reference stroke!
+  const uStart = pts[0], uEnd = pts[pts.length - 1];
+  const rStart = ref[0], rEnd = ref[ref.length - 1];
+  const uvx = uEnd[0] - uStart[0], uvy = uEnd[1] - uStart[1];
+  const rvx = rEnd[0] - rStart[0], rvy = rEnd[1] - rStart[1];
+  const umag = Math.hypot(uvx, uvy) || 1, rmag = Math.hypot(rvx, rvy) || 1;
+  const cosSim = (uvx * rvx + uvy * rvy) / (umag * rmag);
+
+  // Also check if user started near the END instead of the START (reversed stroke!)
+  const distToStart = Math.hypot(uStart[0] - rStart[0], uStart[1] - rStart[1]);
+  const distToEnd = Math.hypot(uStart[0] - rEnd[0], uStart[1] - rEnd[1]);
+  const isClosedLoop = Math.hypot(rEnd[0] - rStart[0], rEnd[1] - rStart[1]) < 12;
+
+  const wrongDirection = !isClosedLoop && (cosSim < 0.15 || (distToEnd + 10 < distToStart));
+
+  if (wrongDirection) {
+    sfxWrong();
+    fr.className = "canvas-frame err";
+    fb.className = "write-feedback err";
+    fb.textContent = "❌ " + t("stroke_wrong_dir");
+    setTimeout(() => { fr.className = "canvas-frame"; playLetterTutorial(); }, 650);
+    return;
+  }
+
+  // Success!
+  userStrokes.push(pts);
+  redrawWriteCanvas();
+  sfxCorrect();
+  fireConfetti();
+  fr.className = "canvas-frame ok";
+  fb.className = "write-feedback ok";
+  fb.textContent = "🎉 " + t("stroke_ok");
+  const prog = curProg();
+  if (!prog.masteredLetters.includes(L.audioId)) {
+    prog.masteredLetters.push(L.audioId);
+    prog.xp += 10; prog.todayXp += 10;
+    saveState(); renderHeader();
+  }
+  playAudio(L.audioId, L.tts, state.targetLang, false);
+}
+
+/* ========================================================================
+   4. PRACTICE TAB (LEITNER 5-BOX FLASHCARDS + 60s RAPID-FIRE + REFILL HEARTS)
+   ======================================================================== */
+let activeBoxFilter = 1;
+let cardFlipped = false;
+let activeCardId = null;
+
+function ensureLeitner() {
+  const prog = curProg();
+  curData().words.forEach(w => { if (!prog.leitner[w.audioId]) prog.leitner[w.audioId] = 1; });
+}
+
+function renderPractice() {
+  ensureLeitner();
+  const prog = curProg();
+  const words = curData().words;
+  const counts = [1, 2, 3, 4, 5].map(b => words.filter(w => prog.leitner[w.audioId] === b).length);
+  let pool = words.filter(w => prog.leitner[w.audioId] === activeBoxFilter);
+  if (pool.length === 0) {
+    const firstNonEmpty = [1, 2, 3, 4, 5].find(b => counts[b - 1] > 0) || 1;
+    activeBoxFilter = firstNonEmpty;
+    pool = words.filter(w => prog.leitner[w.audioId] === activeBoxFilter);
+  }
+  const card = pool.find(w => w.audioId === activeCardId) || pool[0];
+  activeCardId = card.audioId;
+
+  document.getElementById("tab-practice").innerHTML = `
+    <h2 style="margin:0 0 4px;font-size:21px;">🧠 Leitner Flashcards</h2>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">${curData().flag} ${curData().nativeName} (${words.length})</div>
+
+    <div class="box-strip">
+      ${[1, 2, 3, 4, 5].map((b, i) => `
+        <button class="box-pill ${activeBoxFilter===b?"active":""}" onclick="activeBoxFilter=${b};cardFlipped=false;activeCardId=null;renderPractice();">
+          Box ${b}<span class="cnt">${counts[i]}</span>
+        </button>
+      `).join("")}
+    </div>
+
+    <div class="flip-scene">
+      <div class="flip-card ${cardFlipped?"flipped":""}" onclick="cardFlipped=!cardFlipped;renderPractice();">
+        <div class="flip-face">
+          <div style="position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--primary-light);color:var(--primary-dark);">Box ${activeBoxFilter}</div>
+          <div style="position:absolute;top:14px;right:14px;display:flex;gap:6px;" onclick="event.stopPropagation()">
+            <button class="spk-btn" onclick="playAudio('${card.audioId}','${esc(card.text)}','${state.targetLang}',false,this)">🔊</button>
+            <button class="spk-btn slow" onclick="playAudio('${card.audioId}','${esc(card.text)}','${state.targetLang}',true,this)">🐢</button>
+          </div>
+          <div class="fc-word rtl">${card.text}</div>
+          ${state.showTranslit ? `<div class="fc-tr">${card.tr}</div>` : ""}
+          <div style="font-size:12.5px;color:var(--muted);margin-top:8px;">${t("tap_reveal")}</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="fc-mean">${card.mean[state.uiLang]}</div>
+          <div class="rtl" style="font-size:24px;color:var(--primary);font-weight:800;">${card.text}</div>
+          ${state.showTranslit ? `<div style="font-size:13px;color:var(--muted);">${card.tr}</div>` : ""}
+        </div>
+      </div>
+    </div>
+
+    <div class="rate-row">
+      <button class="btn-3d rose btn-sm" onclick="rateCard('${card.audioId}',1)">${t("again")}</button>
+      <button class="btn-3d gold btn-sm" onclick="rateCard('${card.audioId}',2)">${t("good")}</button>
+      <button class="btn-3d btn-sm" onclick="rateCard('${card.audioId}',3)">${t("easy")}</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+      <button class="card" style="text-align:left;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;" onclick="startRapidFire()">
+        <div style="font-size:17px;font-weight:900;">⚡ ${t("rapid_fire")}</div>
+        <div style="font-size:12.5px;opacity:.92;margin-top:4px;">${t("rapid_desc")}</div>
+      </button>
+      <button class="card" style="text-align:left;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;border:none;" onclick="startRefillHearts()">
+        <div style="font-size:17px;font-weight:900;">❤️ ${t("refill_hearts")} (${prog.hearts}/5)</div>
+        <div style="font-size:12.5px;opacity:.92;margin-top:4px;">${t("refill_desc")}</div>
+      </button>
+    </div>
+  `;
+}
+
+function rateCard(id, rating) {
+  const prog = curProg();
+  const cur = prog.leitner[id] || 1;
+  if (rating === 1) { prog.leitner[id] = 1; sfxWrong(); }
+  else if (rating === 2) { prog.leitner[id] = Math.min(5, cur + 1); sfxCorrect(); prog.xp += 5; prog.todayXp += 5; }
+  else { prog.leitner[id] = Math.min(5, cur + 2); sfxCorrect(); prog.xp += 8; prog.todayXp += 8; }
+  cardFlipped = false; activeCardId = null;
+  saveState(); renderHeader(); renderPractice();
+}
+
+function startRapidFire() {
+  const words = curData().words;
+  let score = 0, timeLeft = 60, timerId = null;
+  const ov = document.getElementById("lessonOverlay");
+  ov.classList.remove("hidden");
+
+  function nextQ() {
+    const w = words[Math.floor(Math.random() * words.length)];
+    const opts = shuffle([w, ...shuffle(words.filter(x => x.audioId !== w.audioId)).slice(0, 3)]);
+    ov.innerHTML = `
+      <div class="lesson-head">
+        <button style="font-size:22px;font-weight:900;" id="rfExit">✕</button>
+        <div style="font-weight:900;font-size:18px;color:var(--gold);">⏱️ <span id="rfTime">${timeLeft}</span>s</div>
+        <div class="stat-pill">⚡ ${score}</div>
+      </div>
+      <div class="lesson-body">
+        <div class="q-card">
+          <div class="rtl" style="font-size:36px;font-weight:900;">${w.text}</div>
+          ${state.showTranslit ? `<div style="color:var(--primary);font-weight:700;margin-top:4px;">${w.tr}</div>` : ""}
+        </div>
+        <div class="opt-grid">
+          ${opts.map(o => `<button class="opt-btn" data-oid="${o.audioId}">${o.mean[state.uiLang]}</button>`).join("")}
+        </div>
+      </div>
+    `;
+    document.getElementById("rfExit").onclick = () => { clearInterval(timerId); closeLesson(); };
+    ov.querySelectorAll("[data-oid]").forEach(b => b.onclick = () => {
+      if (b.dataset.oid === w.audioId) { score += 10; sfxCorrect(); } else sfxWrong();
+      nextQ();
+    });
+  }
+  timerId = setInterval(() => {
+    timeLeft--;
+    const tEl = document.getElementById("rfTime");
+    if (tEl) tEl.textContent = timeLeft;
+    if (timeLeft <= 0) {
+      clearInterval(timerId);
+      curProg().xp += score; curProg().todayXp += score;
+      saveState(); renderHeader(); fireConfetti(); sfxFanfare();
+      ov.innerHTML = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;">
+        ${mascotSVG(90)}<h2>⚡ ${t("rapid_fire")}</h2>
+        <div style="font-size:40px;font-weight:900;color:var(--gold);">+${score} XP</div>
+        <button class="btn-3d" onclick="closeLesson()">OK</button></div>`;
+    }
+  }, 1000);
+  nextQ();
+}
+
+function startRefillHearts() {
+  const words = shuffle(curData().words).slice(0, 3);
+  let i = 0;
+  const ov = document.getElementById("lessonOverlay");
+  ov.classList.remove("hidden");
+  function show() {
+    if (i >= 3) {
+      curProg().hearts = 5; saveState(); renderHeader(); sfxFanfare(); fireConfetti();
+      ov.innerHTML = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;">
+        <div style="font-size:64px;">❤️❤️❤️❤️❤️</div><h2>5/5 Hearts Restored!</h2>
+        <button class="btn-3d" onclick="closeLesson();renderPractice();">OK</button></div>`;
+      return;
+    }
+    const w = words[i];
+    const opts = shuffle([w, ...shuffle(curData().words.filter(x => x.audioId !== w.audioId)).slice(0, 3)]);
+    ov.innerHTML = `
+      <div class="lesson-head"><button style="font-size:22px;font-weight:900;" onclick="closeLesson()">✕</button>
+        <div style="font-weight:900;">❤️ ${i + 1}/3</div></div>
+      <div class="lesson-body">
+        <div class="q-card"><div class="rtl" style="font-size:34px;font-weight:900;">${w.text}</div></div>
+        <div class="opt-grid">${opts.map(o => `<button class="opt-btn" data-oid="${o.audioId}">${o.mean[state.uiLang]}</button>`).join("")}</div>
+      </div>`;
+    ov.querySelectorAll("[data-oid]").forEach(b => b.onclick = () => {
+      if (b.dataset.oid === w.audioId) { sfxCorrect(); i++; show(); } else sfxWrong();
+    });
+  }
+  show();
+}
+
+/* ========================================================================
+   5. PROFILE & PWA SETTINGS TAB
+   ======================================================================== */
+function renderProfile() {
+  const prog = curProg();
+  const d = curData();
+  document.getElementById("tab-profile").innerHTML = `
+    <div class="card girih-bg" style="color:#fff;margin-bottom:16px;border:none;display:flex;align-items:center;gap:16px;">
+      ${mascotSVG(74)}
+      <div>
+        <h2 style="margin:0 0 4px;">Salman Learner</h2>
+        <div style="opacity:.92;font-size:14px;">${d.flag} ${d.nativeName} · 🔥 ${prog.streak} · ⚡ ${prog.xp} XP</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 style="margin:0 0 12px;">⚙️ ${t("settings")}</h3>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <label style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">
+          <span>🌙 ${t("dark_mode")}</span>
+          <input type="checkbox" ${state.dark?"checked":""} onchange="state.dark=this.checked;applyTheme();saveState();" style="width:20px;height:20px;accent-color:var(--primary);" />
+        </label>
+        <label style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">
+          <span>🔓 ${t("unlock_all")}</span>
+          <input type="checkbox" ${state.unlockAll?"checked":""} onchange="state.unlockAll=this.checked;saveState();renderLearn();" style="width:20px;height:20px;accent-color:var(--primary);" />
+        </label>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">
+          <span>🎯 ${t("daily_goal")}</span>
+          <select onchange="state.dailyGoal=+this.value;saveState();renderHeader();" style="padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-weight:800;">
+            ${[30, 50, 100].map(g => `<option value="${g}" ${state.dailyGoal===g?"selected":""}>${g} XP</option>`).join("")}
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;">
+          <button class="btn-3d btn-sm" onclick="triggerDirectInstall()">📲 ${t("install_app")}</button>
+          <button class="btn-3d ghost btn-sm" onclick="playAudio(curData().words[0].audioId, curData().words[0].text, state.targetLang, false, this)">🔊 ${t("test_voice")}</button>
+          <button class="btn-3d rose btn-sm" onclick="if(confirm('Reset all progress?')){localStorage.removeItem('${STORAGE_KEY}');location.reload();}">🗑️ ${t("reset_progress")}</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- Header, Theme & Localization Sync ---------- */
+function applyTheme() { document.documentElement.setAttribute("data-theme", state.dark ? "dark" : "light"); }
+function renderHeader() {
+  const uiFlags = { en: "🇬🇧", de: "🇩🇪", tr: "🇹🇷" };
+  const prog = curProg();
+  document.getElementById("openLangModalBtn").innerHTML = `${uiFlags[state.uiLang]} → ${curData().flag} <span style="opacity:.6">▾</span>`;
+  document.getElementById("statStreak").textContent = prog.streak;
+  document.getElementById("statXP").textContent = prog.xp;
+  document.getElementById("statHearts").textContent = prog.hearts;
+  document.getElementById("toggleTranslitBtn").classList.toggle("on", state.showTranslit);
+
+  // Desktop rail sync
+  const pct = Math.min(100, Math.round((prog.todayXp / state.dailyGoal) * 100));
+  const bar = document.getElementById("railQuestBar");
+  const sub = document.getElementById("railQuestSub");
+  const mast = document.getElementById("railMastery");
+  if (bar) bar.style.width = pct + "%";
+  if (sub) sub.textContent = `${prog.todayXp} / ${state.dailyGoal} XP`;
+  if (mast) {
+    mast.innerHTML = `
+      <div>🗺️ Lessons: <b>${prog.completedLessons.length} / 12</b></div>
+      <div>✍️ Letters: <b>${prog.masteredLetters.length} / ${curData().letters.length}</b></div>
+      <div>🧠 Vocab Words: <b>${curData().words.length}</b></div>
+    `;
+  }
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+}
+
+function renderAll() {
+  applyTheme();
+  renderHeader();
+  renderLearn();
+  renderDialogues();
+  renderWriteShell();
+  renderPractice();
+  renderProfile();
+  updateAudioStatusUI();
+  updateInstallButtons();
+}
+
+/* ---------- Utilities ---------- */
+function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function esc(s) { return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+
+/* ---------- Boot ---------- */
+document.getElementById("brandMascot").innerHTML = mascotSVG(44);
+document.getElementById("railMascot").innerHTML = mascotSVG(46);
+document.getElementById("openLangModalBtn").onclick = openLanguageModal;
+document.getElementById("topInstallBtn").onclick = triggerDirectInstall;
+document.getElementById("sideInstallBtn").onclick = triggerDirectInstall;
+document.getElementById("railTestAudioBtn").onclick = function() {
+  const w = curData().words[0];
+  playAudio(w.audioId, w.text, state.targetLang, false, this);
+};
+document.getElementById("toggleTranslitBtn").onclick = () => {
+  state.showTranslit = !state.showTranslit; saveState(); renderAll();
+};
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+renderAll();
+checkMp3Pack();
+if (!state.onboarded) setTimeout(openLanguageModal, 250);
+</script>
+</body>
+</html>
