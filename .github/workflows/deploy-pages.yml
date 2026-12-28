@@ -29,6 +29,40 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Auto-Stamp Unique Build Version (for Instant PWA Auto-Updates)
+        run: |
+          SHORT_SHA="${GITHUB_SHA::6}"
+          BUILD_VER="v3.${{ github.run_number }}-${SHORT_SHA}"
+          BUILD_TIME="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+          echo "Stamping build version: ${BUILD_VER} (${BUILD_TIME})"
+          python - <<PY
+          import json, re
+          ver = "${BUILD_VER}"
+          bt = "${BUILD_TIME}"
+
+          # 1. Stamp sw.js
+          sw = open("sw.js", "r", encoding="utf-8").read()
+          sw = re.sub(
+              r"// __APP_VERSION_START__[\s\S]*?// __APP_VERSION_END__",
+              f"// __APP_VERSION_START__\nconst APP_VERSION = '{ver}';\n// __APP_VERSION_END__",
+              sw,
+          )
+          open("sw.js", "w", encoding="utf-8").write(sw)
+
+          # 2. Stamp index.html
+          html = open("index.html", "r", encoding="utf-8").read()
+          html = re.sub(
+              r"/\* __APP_VERSION_START__ \*/[\s\S]*?/\* __APP_VERSION_END__ \*/",
+              f"/* __APP_VERSION_START__ */const APP_VERSION = '{ver}';/* __APP_VERSION_END__ */",
+              html,
+          )
+          open("index.html", "w", encoding="utf-8").write(html)
+
+          # 3. Write version.json
+          with open("version.json", "w", encoding="utf-8") as f:
+              json.dump({"version": ver, "builtAt": bt}, f, indent=2)
+          PY
+
       - name: Install Edge-TTS (Free Neural Persian & Arabic Voices)
         run: pip install --upgrade edge-tts
 
@@ -38,7 +72,7 @@ jobs:
       - name: Package Complete Offline ZIP Bundle (for direct sharing / Android Capacitor)
         run: |
           mkdir -p _site _dist
-          cp index.html manifest.json sw.js audio_manifest.json .nojekyll _site/
+          cp index.html manifest.json sw.js audio_manifest.json version.json .nojekyll _site/
           cp -r icons audio _site/
           cd _site && zip -r ../_dist/salman-offline-complete.zip .
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Salman (سلمان) — Learn Persian & Arabic</title>
-<meta name="theme-color" content="#0d9488" />
+<meta name="theme-color" content="#0f3b38" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Salman" />
@@ -308,11 +308,44 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 [data-theme="dark"] .choice-card.active{color:#5eead4;}
 
 /* Confetti Canvas */
+
+/* Sleek Top Auto-Update Banner */
+.update-banner{
+  position:fixed;top:0;left:0;right:0;z-index:150;
+  background:linear-gradient(90deg,#0f3b38 0%,#0d9488 55%,#0f766e 100%);
+  color:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  box-shadow:0 6px 22px rgba(0,0,0,.22);border-bottom:1.5px solid rgba(253,230,138,.45);
+  animation:slideDownBanner .28s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes slideDownBanner{from{transform:translateY(-100%);opacity:0;}to{transform:none;opacity:1;}}
+.update-banner-txt{font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:7px;letter-spacing:-.1px;}
+.update-banner-btn{
+  background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f172a;
+  font-weight:900;font-size:12.5px;padding:6px 14px;border-radius:999px;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);transition:.15s;white-space:nowrap;
+}
+.update-banner-btn:active{transform:scale(.95);}
+.update-banner-close{
+  color:rgba(255,255,255,.78);font-size:15px;font-weight:800;padding:4px 7px;border-radius:8px;
+}
+.update-banner-close:hover{background:rgba(255,255,255,.15);color:#fff;}
+.update-status-msg{
+  font-size:12.5px;font-weight:700;color:var(--primary);min-height:18px;
+}
+
 #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:200;}
 </style>
 </head>
 <body>
 <canvas id="confettiCanvas"></canvas>
+
+<!-- Sleek Top Auto-Update Banner -->
+<div id="updateBanner" class="update-banner hidden" role="status" aria-live="polite">
+  <span class="update-banner-txt">✨ <span id="updateBannerText">New version is ready</span></span>
+  <button id="applyUpdateBtn" class="update-banner-btn" onclick="applyAppUpdate()">Update</button>
+  <button class="update-banner-close" onclick="dismissUpdateBanner()" aria-label="Dismiss">✕</button>
+</div>
 
 <div class="app-shell">
   <!-- Desktop Sidebar -->
@@ -332,6 +365,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
       <button id="sideInstallBtn" class="btn-3d btn-sm" style="width:100%;">📲 <span data-i18n="install_app">Install App</span></button>
       <div id="offlineBadgeSide" style="font-size:11.5px;color:var(--muted);text-align:center;font-weight:700;"></div>
+      <div id="versionBadgeSide" style="font-size:11px;color:var(--muted);text-align:center;opacity:.75;font-weight:700;"></div>
     </div>
   </aside>
 
@@ -407,6 +441,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 /* ========================================================================
    SALMAN (سلمان) — FLAGSHIP OFFLINE-FIRST PERSIAN & ARABIC LEARNING PWA
    ======================================================================== */
+/* __APP_VERSION_START__ */const APP_VERSION = 'v3.0';/* __APP_VERSION_END__ */
 const CURRICULUM = {"fa": {"flag": "🇮🇷", "nativeName": "فارسی", "voice": "fa-IR-DilaraNeural", "units": [{"id": 0, "color": "#0d9488", "icon": "👋", "title": {"en": "Unit 1 · Greetings", "de": "Einheit 1 · Begrüßung", "tr": "Ünite 1 · Selamlaşma"}, "desc": {"en": "Say hello, thank you & everyday polite expressions.", "de": "Hallo, Danke und höfliche Ausdrücke.", "tr": "Merhaba, teşekkür ve günlük nezaket ifadeleri."}}, {"id": 1, "color": "#2563eb", "icon": "🏡", "title": {"en": "Unit 2 · Family & Basics", "de": "Einheit 2 · Familie & Basis", "tr": "Ünite 2 · Aile ve Temeller"}, "desc": {"en": "Essential nouns: water, family members, house & book.", "de": "Wichtige Wörter: Wasser, Familie, Haus & Buch.", "tr": "Temel kelimeler: su, aile, ev ve kitap."}}, {"id": 2, "color": "#d97706", "icon": "🫖", "title": {"en": "Unit 3 · Food & Café", "de": "Einheit 3 · Essen & Café", "tr": "Ünite 3 · Yemek ve Kafe"}, "desc": {"en": "Order tea, coffee, bread & Persian classics.", "de": "Bestelle Tee, Kaffee, Brot & persische Klassiker.", "tr": "Çay, kahve, ekmek ve İran mutfağı sipariş et."}}, {"id": 3, "color": "#7c3aed", "icon": "💬", "title": {"en": "Unit 4 · Numbers & Chat", "de": "Einheit 4 · Zahlen & Gespräch", "tr": "Ünite 4 · Sayılar ve Sohbet"}, "desc": {"en": "Count 1–5 and introduce yourself naturally.", "de": "Zähle 1–5 und stelle dich natürlich vor.", "tr": "1–5 arası say ve kendini doğalca tanıt."}}], "letters": [{"audioId": "fa_l_01", "char": "ا", "name": "الف", "sound": "ā / a", "tts": "اَلِف", "nonConn": true, "forms": ["ا", "ا", "ـا", "ـا"], "strokes": [[[52, 18], [52, 82]]]}, {"audioId": "fa_l_02", "char": "ب", "name": "بِ", "sound": "b", "tts": "بِ", "nonConn": false, "forms": ["ب", "بـ", "ـبـ", "ـب"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[50, 78], [51, 79]]]}, {"audioId": "fa_l_03", "char": "پ", "name": "پِ", "sound": "p", "tts": "پِ", "nonConn": false, "forms": ["پ", "پـ", "ـپـ", "ـپ"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 78], [45, 79]], [[56, 78], [57, 79]], [[50, 86], [51, 87]]]}, {"audioId": "fa_l_04", "char": "ت", "name": "تِ", "sound": "t", "tts": "تِ", "nonConn": false, "forms": ["ت", "تـ", "ـتـ", "ـت"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 38], [45, 39]], [[56, 38], [57, 39]]]}, {"audioId": "fa_l_05", "char": "ث", "name": "ثِ", "sound": "s", "tts": "ثِ", "nonConn": false, "forms": ["ث", "ثـ", "ـثـ", "ـث"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 42], [45, 43]], [[56, 42], [57, 43]], [[50, 32], [51, 33]]]}, {"audioId": "fa_l_06", "char": "ج", "name": "جیم", "sound": "j", "tts": "جیم", "nonConn": false, "forms": ["ج", "جـ", "ـجـ", "ـج"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[52, 62], [53, 63]]]}, {"audioId": "fa_l_07", "char": "چ", "name": "چِ", "sound": "ch", "tts": "چِ", "nonConn": false, "forms": ["چ", "چـ", "ـچـ", "ـچ"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[46, 62], [47, 63]], [[58, 62], [59, 63]], [[52, 70], [53, 71]]]}, {"audioId": "fa_l_08", "char": "ح", "name": "حِ", "sound": "h", "tts": "حِ جیمی", "nonConn": false, "forms": ["ح", "حـ", "ـحـ", "ـح"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]]]}, {"audioId": "fa_l_09", "char": "خ", "name": "خِ", "sound": "kh", "tts": "خِ", "nonConn": false, "forms": ["خ", "خـ", "ـخـ", "ـخ"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[52, 20], [53, 21]]]}, {"audioId": "fa_l_10", "char": "د", "name": "دال", "sound": "d", "tts": "دال", "nonConn": true, "forms": ["د", "د", "ـد", "ـد"], "strokes": [[[44, 34], [64, 48], [62, 66], [38, 68]]]}, {"audioId": "fa_l_11", "char": "ذ", "name": "ذال", "sound": "z", "tts": "ذال", "nonConn": true, "forms": ["ذ", "ذ", "ـذ", "ـذ"], "strokes": [[[44, 34], [64, 48], [62, 66], [38, 68]], [[52, 22], [53, 23]]]}, {"audioId": "fa_l_12", "char": "ر", "name": "رِ", "sound": "r", "tts": "رِ", "nonConn": true, "forms": ["ر", "ر", "ـر", "ـر"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]]]}, {"audioId": "fa_l_13", "char": "ز", "name": "زِ", "sound": "z", "tts": "زِ", "nonConn": true, "forms": ["ز", "ز", "ـز", "ـز"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]], [[56, 22], [57, 23]]]}, {"audioId": "fa_l_14", "char": "ژ", "name": "ژِ", "sound": "zh", "tts": "ژِ", "nonConn": true, "forms": ["ژ", "ژ", "ـژ", "ـژ"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]], [[50, 24], [51, 25]], [[62, 24], [63, 25]], [[56, 16], [57, 17]]]}, {"audioId": "fa_l_15", "char": "س", "name": "سین", "sound": "s", "tts": "سین", "nonConn": false, "forms": ["س", "سـ", "ـسـ", "ـس"], "strokes": [[[84, 44], [76, 56], [68, 44], [60, 56], [50, 46], [46, 68], [30, 76], [18, 64], [20, 48]]]}, {"audioId": "fa_l_16", "char": "ش", "name": "شین", "sound": "sh", "tts": "شین", "nonConn": false, "forms": ["ش", "شـ", "ـشـ", "ـش"], "strokes": [[[84, 44], [76, 56], [68, 44], [60, 56], [50, 46], [46, 68], [30, 76], [18, 64], [20, 48]], [[62, 34], [63, 35]], [[74, 34], [75, 35]], [[68, 25], [69, 26]]]}, {"audioId": "fa_l_17", "char": "ص", "name": "صاد", "sound": "s", "tts": "صاد", "nonConn": false, "forms": ["ص", "صـ", "ـصـ", "ـص"], "strokes": [[[56, 54], [74, 40], [84, 52], [68, 58], [46, 56], [42, 72], [24, 76], [16, 62]]]}, {"audioId": "fa_l_18", "char": "ض", "name": "ضاد", "sound": "z", "tts": "ضاد", "nonConn": false, "forms": ["ض", "ضـ", "ـضـ", "ـض"], "strokes": [[[56, 54], [74, 40], [84, 52], [68, 58], [46, 56], [42, 72], [24, 76], [16, 62]], [[70, 26], [71, 27]]]}, {"audioId": "fa_l_19", "char": "ط", "name": "طا", "sound": "t", "tts": "طا", "nonConn": false, "forms": ["ط", "طـ", "ـطـ", "ـط"], "strokes": [[[30, 60], [58, 42], [78, 54], [62, 62], [24, 62]], [[46, 20], [46, 56]]]}, {"audioId": "fa_l_20", "char": "ظ", "name": "ظا", "sound": "z", "tts": "ظا", "nonConn": false, "forms": ["ظ", "ظـ", "ـظـ", "ـظ"], "strokes": [[[30, 60], [58, 42], [78, 54], [62, 62], [24, 62]], [[46, 20], [46, 56]], [[66, 30], [67, 31]]]}, {"audioId": "fa_l_21", "char": "ع", "name": "عین", "sound": "ʿ / a", "tts": "عِین", "nonConn": false, "forms": ["ع", "عـ", "ـعـ", "ـع"], "strokes": [[[64, 30], [44, 28], [40, 42], [64, 46], [36, 60], [42, 78], [72, 76]]]}, {"audioId": "fa_l_22", "char": "غ", "name": "غین", "sound": "gh", "tts": "غِین", "nonConn": false, "forms": ["غ", "غـ", "ـغـ", "ـغ"], "strokes": [[[64, 30], [44, 28], [40, 42], [64, 46], [36, 60], [42, 78], [72, 76]], [[52, 18], [53, 19]]]}, {"audioId": "fa_l_23", "char": "ف", "name": "فِ", "sound": "f", "tts": "فِ", "nonConn": false, "forms": ["ف", "فـ", "ـفـ", "ـف"], "strokes": [[[72, 42], [62, 34], [58, 46], [72, 48], [68, 64], [42, 66], [20, 60], [20, 48]], [[64, 22], [65, 23]]]}, {"audioId": "fa_l_24", "char": "ق", "name": "قاف", "sound": "gh / q", "tts": "قاف", "nonConn": false, "forms": ["ق", "قـ", "ـقـ", "ـق"], "strokes": [[[68, 38], [56, 32], [54, 44], [68, 46], [64, 68], [42, 76], [24, 66], [26, 50]], [[54, 20], [55, 21]], [[66, 20], [67, 21]]]}, {"audioId": "fa_l_25", "char": "ک", "name": "کاف", "sound": "k", "tts": "کاف", "nonConn": false, "forms": ["ک", "کـ", "ـکـ", "ـک"], "strokes": [[[74, 22], [54, 36], [72, 46], [72, 64], [42, 66], [20, 60], [20, 48]]]}, {"audioId": "fa_l_26", "char": "گ", "name": "گاف", "sound": "g", "tts": "گاف", "nonConn": false, "forms": ["گ", "گـ", "ـگـ", "ـگ"], "strokes": [[[74, 22], [54, 36], [72, 46], [72, 64], [42, 66], [20, 60], [20, 48]], [[78, 16], [58, 28]]]}, {"audioId": "fa_l_27", "char": "ل", "name": "لام", "sound": "l", "tts": "لام", "nonConn": false, "forms": ["ل", "لـ", "ـلـ", "ـل"], "strokes": [[[66, 20], [66, 66], [52, 78], [32, 74], [26, 56]]]}, {"audioId": "fa_l_28", "char": "م", "name": "میم", "sound": "m", "tts": "میم", "nonConn": false, "forms": ["م", "مـ", "ـمـ", "ـم"], "strokes": [[[66, 46], [54, 36], [46, 48], [64, 52], [38, 52], [34, 80]]]}, {"audioId": "fa_l_29", "char": "ن", "name": "نون", "sound": "n", "tts": "نون", "nonConn": false, "forms": ["ن", "نـ", "ـنـ", "ـن"], "strokes": [[[74, 42], [70, 68], [50, 76], [30, 68], [26, 44]], [[50, 44], [51, 45]]]}, {"audioId": "fa_l_30", "char": "و", "name": "واو", "sound": "v / u / o", "tts": "واو", "nonConn": true, "forms": ["و", "و", "ـو", "ـو"], "strokes": [[[62, 40], [50, 34], [46, 46], [62, 48], [54, 68], [32, 76]]]}, {"audioId": "fa_l_31", "char": "ه", "name": "هِ", "sound": "h / e", "tts": "هِ دوچشم", "nonConn": false, "forms": ["ه", "هـ", "ـهـ", "ـه"], "strokes": [[[50, 32], [68, 48], [50, 68], [32, 48], [50, 32]]]}, {"audioId": "fa_l_32", "char": "ی", "name": "یِ", "sound": "y / i", "tts": "یِ", "nonConn": false, "forms": ["ی", "یـ", "ـیـ", "ـی"], "strokes": [[[66, 34], [46, 36], [42, 48], [64, 54], [62, 72], [38, 78], [22, 66], [26, 50]]]}], "words": [{"audioId": "fa_w_01", "unit": 0, "text": "سلام", "tr": "Salām", "mean": {"en": "Hello", "de": "Hallo", "tr": "Merhaba"}}, {"audioId": "fa_w_02", "unit": 0, "text": "صبح بخیر", "tr": "Sobh bekheyr", "mean": {"en": "Good morning", "de": "Guten Morgen", "tr": "Günaydın"}}, {"audioId": "fa_w_03", "unit": 0, "text": "خداحافظ", "tr": "Khodāhāfez", "mean": {"en": "Goodbye", "de": "Auf Wiedersehen", "tr": "Hoşça kal"}}, {"audioId": "fa_w_04", "unit": 0, "text": "ممنون", "tr": "Mamnun", "mean": {"en": "Thank you", "de": "Danke", "tr": "Teşekkürler"}}, {"audioId": "fa_w_05", "unit": 0, "text": "خواهش می‌کنم", "tr": "Khāhesh mikonam", "mean": {"en": "You're welcome", "de": "Bitte schön", "tr": "Rica ederim"}}, {"audioId": "fa_w_06", "unit": 0, "text": "ببخشید", "tr": "Bebakhshid", "mean": {"en": "Excuse me", "de": "Entschuldigung", "tr": "Affedersiniz"}}, {"audioId": "fa_w_07", "unit": 0, "text": "بله", "tr": "Bale", "mean": {"en": "Yes", "de": "Ja", "tr": "Evet"}}, {"audioId": "fa_w_08", "unit": 0, "text": "نه", "tr": "Na", "mean": {"en": "No", "de": "Nein", "tr": "Hayır"}}, {"audioId": "fa_w_09", "unit": 1, "text": "آب", "tr": "Āb", "mean": {"en": "Water", "de": "Wasser", "tr": "Su"}}, {"audioId": "fa_w_10", "unit": 1, "text": "بابا", "tr": "Bābā", "mean": {"en": "Dad", "de": "Papa", "tr": "Baba"}}, {"audioId": "fa_w_11", "unit": 1, "text": "مامان", "tr": "Māmān", "mean": {"en": "Mom", "de": "Mama", "tr": "Anne"}}, {"audioId": "fa_w_12", "unit": 1, "text": "برادر", "tr": "Barādar", "mean": {"en": "Brother", "de": "Bruder", "tr": "Erkek kardeş"}}, {"audioId": "fa_w_13", "unit": 1, "text": "خواهر", "tr": "Khāhar", "mean": {"en": "Sister", "de": "Schwester", "tr": "Kız kardeş"}}, {"audioId": "fa_w_14", "unit": 1, "text": "دوست", "tr": "Dust", "mean": {"en": "Friend", "de": "Freund", "tr": "Arkadaş"}}, {"audioId": "fa_w_15", "unit": 1, "text": "خانه", "tr": "Khāneh", "mean": {"en": "House", "de": "Haus", "tr": "Ev"}}, {"audioId": "fa_w_16", "unit": 1, "text": "کتاب", "tr": "Ketāb", "mean": {"en": "Book", "de": "Buch", "tr": "Kitap"}}, {"audioId": "fa_w_17", "unit": 2, "text": "نان", "tr": "Nān", "mean": {"en": "Bread", "de": "Brot", "tr": "Ekmek"}}, {"audioId": "fa_w_18", "unit": 2, "text": "چای", "tr": "Chāy", "mean": {"en": "Tea", "de": "Tee", "tr": "Çay"}}, {"audioId": "fa_w_19", "unit": 2, "text": "قهوه", "tr": "Ghahveh", "mean": {"en": "Coffee", "de": "Kaffee", "tr": "Kahve"}}, {"audioId": "fa_w_20", "unit": 2, "text": "شیر", "tr": "Shir", "mean": {"en": "Milk", "de": "Milch", "tr": "Süt"}}, {"audioId": "fa_w_21", "unit": 2, "text": "سیب", "tr": "Sib", "mean": {"en": "Apple", "de": "Apfel", "tr": "Elma"}}, {"audioId": "fa_w_22", "unit": 2, "text": "برنج", "tr": "Berenj", "mean": {"en": "Rice", "de": "Reis", "tr": "Pirinç"}}, {"audioId": "fa_w_23", "unit": 2, "text": "خوشمزه", "tr": "Khoshmazeh", "mean": {"en": "Delicious", "de": "Lecker", "tr": "Lezzetli"}}, {"audioId": "fa_w_24", "unit": 2, "text": "لطفاً", "tr": "Lotfan", "mean": {"en": "Please", "de": "Bitte", "tr": "Lütfen"}}, {"audioId": "fa_w_25", "unit": 3, "text": "یک", "tr": "Yek", "mean": {"en": "One", "de": "Eins", "tr": "Bir"}}, {"audioId": "fa_w_26", "unit": 3, "text": "دو", "tr": "Do", "mean": {"en": "Two", "de": "Zwei", "tr": "İki"}}, {"audioId": "fa_w_27", "unit": 3, "text": "سه", "tr": "Se", "mean": {"en": "Three", "de": "Drei", "tr": "Üç"}}, {"audioId": "fa_w_28", "unit": 3, "text": "چهار", "tr": "Chahār", "mean": {"en": "Four", "de": "Vier", "tr": "Dört"}}, {"audioId": "fa_w_29", "unit": 3, "text": "پنج", "tr": "Panj", "mean": {"en": "Five", "de": "Fünf", "tr": "Beş"}}, {"audioId": "fa_w_30", "unit": 3, "text": "خوبم", "tr": "Khubam", "mean": {"en": "I am good", "de": "Mir geht es gut", "tr": "İyiyim"}}, {"audioId": "fa_w_31", "unit": 3, "text": "حال شما چطوره؟", "tr": "Hāl-e shomā chetore?", "mean": {"en": "How are you?", "de": "Wie geht es Ihnen?", "tr": "Nasılsınız?"}}, {"audioId": "fa_w_32", "unit": 3, "text": "اسم من سلمان است", "tr": "Esm-e man Salmān ast", "mean": {"en": "My name is Salman", "de": "Ich heiße Salman", "tr": "Benim adım Salman"}}], "dialogues": [{"id": "fa_dlg_1", "icon": "☕", "title": {"en": "At a Tehran Café", "de": "In einem Café in Teheran", "tr": "Tahran'da Bir Kafede"}, "lines": [{"audioId": "fa_d_1_1", "speaker": "A", "name": "سلمان", "text": "سلام! یک چای و یک نان لطفاً.", "tr": "Salām! Yek chāy va yek nān lotfan.", "mean": {"en": "Hello! One tea and one bread, please.", "de": "Hallo! Einen Tee und ein Brot, bitte.", "tr": "Merhaba! Bir çay ve bir ekmek lütfen."}}, {"audioId": "fa_d_1_2", "speaker": "B", "name": "سارا", "text": "بله، بفرمایید! آب هم می‌خواهید؟", "tr": "Bale, befarmāyid! Āb ham mikhāhid?", "mean": {"en": "Yes, here you go! Would you also like water?", "de": "Ja, bitte sehr! Möchten Sie auch Wasser?", "tr": "Evet, buyurun! Su da ister misiniz?"}}, {"audioId": "fa_d_1_3", "speaker": "A", "name": "سلمان", "text": "بله لطفاً. این چای خیلی خوشمزه است!", "tr": "Bale lotfan. In chāy kheyli khoshmazeh ast!", "mean": {"en": "Yes please. This tea is very delicious!", "de": "Ja bitte. Dieser Tee ist sehr lecker!", "tr": "Evet lütfen. Bu çay çok lezzetli!"}}, {"audioId": "fa_d_1_4", "speaker": "B", "name": "سارا", "text": "نوش جان! خواهش می‌کنم.", "tr": "Nush-e jān! Khāhesh mikonam.", "mean": {"en": "Enjoy! You're welcome.", "de": "Guten Appetit! Bitte schön.", "tr": "Afiyet olsun! Rica ederim."}}]}, {"id": "fa_dlg_2", "icon": "👋", "title": {"en": "Meeting a New Friend", "de": "Einen neuen Freund treffen", "tr": "Yeni Bir Arkadaşla Tanışma"}, "lines": [{"audioId": "fa_d_2_1", "speaker": "A", "name": "سلمان", "text": "صبح بخیر! حال شما چطوره؟", "tr": "Sobh bekheyr! Hāl-e shomā chetore?", "mean": {"en": "Good morning! How are you?", "de": "Guten Morgen! Wie geht es Ihnen?", "tr": "Günaydın! Nasılsınız?"}}, {"audioId": "fa_d_2_2", "speaker": "B", "name": "رضا", "text": "ممنون، من خوبم! اسم شما چیه؟", "tr": "Mamnun, man khubam! Esm-e shomā chiye?", "mean": {"en": "Thanks, I'm good! What is your name?", "de": "Danke, mir geht es gut! Wie heißen Sie?", "tr": "Teşekkürler, iyiyim! Adınız ne?"}}, {"audioId": "fa_d_2_3", "speaker": "A", "name": "سلمان", "text": "اسم من سلمان است. خوشوقتم!", "tr": "Esm-e man Salmān ast. Khoshvaghtam!", "mean": {"en": "My name is Salman. Nice to meet you!", "de": "Ich heiße Salman. Freut mich!", "tr": "Benim adım Salman. Tanıştığıma memnun oldum!"}}, {"audioId": "fa_d_2_4", "speaker": "B", "name": "رضا", "text": "من هم خوشوقتم، دوست من! خداحافظ.", "tr": "Man ham khoshvaghtam, dust-e man! Khodāhāfez.", "mean": {"en": "Nice to meet you too, my friend! Goodbye.", "de": "Freut mich auch, mein Freund! Auf Wiedersehen.", "tr": "Ben de memnun oldum, arkadaşım! Hoşça kal."}}]}, {"id": "fa_dlg_3", "icon": "🏡", "title": {"en": "At Home with Family", "de": "Zu Hause bei der Familie", "tr": "Evde Aileyle"}, "lines": [{"audioId": "fa_d_3_1", "speaker": "A", "name": "مامان", "text": "سلام سلمان! بابا و خواهرت کجا هستند؟", "tr": "Salām Salmān! Bābā va khāharet kojā hastand?", "mean": {"en": "Hello Salman! Where are Dad and your sister?", "de": "Hallo Salman! Wo sind Papa und deine Schwester?", "tr": "Merhaba Salman! Baba ve kız kardeşin nerede?"}}, {"audioId": "fa_d_3_2", "speaker": "B", "name": "سلمان", "text": "آن‌ها در خانه هستند و کتاب می‌خوانند.", "tr": "Ānhā dar khāneh hastand va ketāb mikhānand.", "mean": {"en": "They are at home reading a book.", "de": "Sie sind zu Hause und lesen ein Buch.", "tr": "Evdeler ve kitap okuyorlar."}}, {"audioId": "fa_d_3_3", "speaker": "A", "name": "مامان", "text": "سیب و شیر روی میز است.", "tr": "Sib va shir ru-ye miz ast.", "mean": {"en": "The apple and milk are on the table.", "de": "Der Apfel und die Milch sind auf dem Tisch.", "tr": "Elma ve süt masanın üzerinde."}}, {"audioId": "fa_d_3_4", "speaker": "B", "name": "سلمان", "text": "ممنون مامان!", "tr": "Mamnun māmān!", "mean": {"en": "Thank you, Mom!", "de": "Danke, Mama!", "tr": "Teşekkürler anne!"}}]}]}, "ar": {"flag": "🇸🇦", "nativeName": "العربية", "voice": "ar-SA-ZariyahNeural", "units": [{"id": 0, "color": "#0d9488", "icon": "🌙", "title": {"en": "Unit 1 · Greetings (Fusha)", "de": "Einheit 1 · Begrüßung (Fusha)", "tr": "Ünite 1 · Selamlaşma (Fasih)"}, "desc": {"en": "Authentic Modern Standard Arabic greetings with Tashkeel.", "de": "Authentische hocharabische Grüße mit Vokalzeichen.", "tr": "Harekeli Fasih Arapça selamlaşma ifadeleri."}}, {"id": 1, "color": "#2563eb", "icon": "🏡", "title": {"en": "Unit 2 · Family & Basics", "de": "Einheit 2 · Familie & Basis", "tr": "Ünite 2 · Aile ve Temeller"}, "desc": {"en": "Water, father, mother, brother, sister & everyday nouns.", "de": "Wasser, Vater, Mutter, Geschwister & Basiswörter.", "tr": "Su, baba, anne, kardeş ve temel kelimeler."}}, {"id": 2, "color": "#d97706", "icon": "☕", "title": {"en": "Unit 3 · Food & Café", "de": "Einheit 3 · Essen & Café", "tr": "Ünite 3 · Yemek ve Kafe"}, "desc": {"en": "Bread, tea, coffee, milk & polite ordering phrases.", "de": "Brot, Tee, Kaffee, Milch & höfliches Bestellen.", "tr": "Ekmek, çay, kahve, süt ve nazik sipariş kalıpları."}}, {"id": 3, "color": "#7c3aed", "icon": "💬", "title": {"en": "Unit 4 · Numbers & Chat", "de": "Einheit 4 · Zahlen & Gespräch", "tr": "Ünite 4 · Sayılar ve Sohbet"}, "desc": {"en": "Numbers 1–5 and introducing yourself in Arabic.", "de": "Zahlen 1–5 und dich auf Arabisch vorstellen.", "tr": "1–5 arası sayılar ve Arapça kendini tanıtma."}}], "letters": [{"audioId": "ar_l_01", "char": "ا", "name": "أَلِف", "sound": "ā / a", "tts": "أَلِف", "nonConn": true, "forms": ["ا", "ا", "ـا", "ـا"], "strokes": [[[52, 18], [52, 82]]]}, {"audioId": "ar_l_02", "char": "ب", "name": "بَاء", "sound": "b", "tts": "بَاء", "nonConn": false, "forms": ["ب", "بـ", "ـبـ", "ـب"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[50, 78], [51, 79]]]}, {"audioId": "ar_l_03", "char": "ت", "name": "تَاء", "sound": "t", "tts": "تَاء", "nonConn": false, "forms": ["ت", "تـ", "ـتـ", "ـت"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 38], [45, 39]], [[56, 38], [57, 39]]]}, {"audioId": "ar_l_04", "char": "ث", "name": "ثَاء", "sound": "th", "tts": "ثَاء", "nonConn": false, "forms": ["ث", "ثـ", "ـثـ", "ـث"], "strokes": [[[82, 46], [80, 62], [50, 66], [20, 62], [18, 46]], [[44, 42], [45, 43]], [[56, 42], [57, 43]], [[50, 32], [51, 33]]]}, {"audioId": "ar_l_05", "char": "ج", "name": "جِيم", "sound": "j", "tts": "جِيم", "nonConn": false, "forms": ["ج", "جـ", "ـجـ", "ـج"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[52, 62], [53, 63]]]}, {"audioId": "ar_l_06", "char": "ح", "name": "حَاء", "sound": "ḥ", "tts": "حَاء", "nonConn": false, "forms": ["ح", "حـ", "ـحـ", "ـح"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]]]}, {"audioId": "ar_l_07", "char": "خ", "name": "خَاء", "sound": "kh", "tts": "خَاء", "nonConn": false, "forms": ["خ", "خـ", "ـخـ", "ـخ"], "strokes": [[[30, 34], [55, 28], [76, 36], [52, 48], [32, 62], [44, 78], [72, 76]], [[52, 20], [53, 21]]]}, {"audioId": "ar_l_08", "char": "د", "name": "دَال", "sound": "d", "tts": "دَال", "nonConn": true, "forms": ["د", "د", "ـد", "ـد"], "strokes": [[[44, 34], [64, 48], [62, 66], [38, 68]]]}, {"audioId": "ar_l_09", "char": "ذ", "name": "ذَال", "sound": "dh", "tts": "ذَال", "nonConn": true, "forms": ["ذ", "ذ", "ـذ", "ـذ"], "strokes": [[[44, 34], [64, 48], [62, 66], [38, 68]], [[52, 22], [53, 23]]]}, {"audioId": "ar_l_10", "char": "ر", "name": "رَاء", "sound": "r", "tts": "رَاء", "nonConn": true, "forms": ["ر", "ر", "ـر", "ـر"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]]]}, {"audioId": "ar_l_11", "char": "ز", "name": "زَاي", "sound": "z", "tts": "زَاي", "nonConn": true, "forms": ["ز", "ز", "ـز", "ـز"], "strokes": [[[62, 36], [58, 56], [42, 72], [26, 76]], [[56, 22], [57, 23]]]}, {"audioId": "ar_l_12", "char": "س", "name": "سِين", "sound": "s", "tts": "سِين", "nonConn": false, "forms": ["س", "سـ", "ـسـ", "ـس"], "strokes": [[[84, 44], [76, 56], [68, 44], [60, 56], [50, 46], [46, 68], [30, 76], [18, 64], [20, 48]]]}, {"audioId": "ar_l_13", "char": "ش", "name": "شِين", "sound": "sh", "tts": "شِين", "nonConn": false, "forms": ["ش", "شـ", "ـشـ", "ـش"], "strokes": [[[84, 44], [76, 56], [68, 44], [60, 56], [50, 46], [46, 68], [30, 76], [18, 64], [20, 48]], [[62, 34], [63, 35]], [[74, 34], [75, 35]], [[68, 25], [69, 26]]]}, {"audioId": "ar_l_14", "char": "ص", "name": "صَاد", "sound": "ṣ", "tts": "صَاد", "nonConn": false, "forms": ["ص", "صـ", "ـصـ", "ـص"], "strokes": [[[56, 54], [74, 40], [84, 52], [68, 58], [46, 56], [42, 72], [24, 76], [16, 62]]]}, {"audioId": "ar_l_15", "char": "ض", "name": "ضَاد", "sound": "ḍ", "tts": "ضَاد", "nonConn": false, "forms": ["ض", "ضـ", "ـضـ", "ـض"], "strokes": [[[56, 54], [74, 40], [84, 52], [68, 58], [46, 56], [42, 72], [24, 76], [16, 62]], [[70, 26], [71, 27]]]}, {"audioId": "ar_l_16", "char": "ط", "name": "طَاء", "sound": "ṭ", "tts": "طَاء", "nonConn": false, "forms": ["ط", "طـ", "ـطـ", "ـط"], "strokes": [[[30, 60], [58, 42], [78, 54], [62, 62], [24, 62]], [[46, 20], [46, 56]]]}, {"audioId": "ar_l_17", "char": "ظ", "name": "ظَاء", "sound": "ẓ", "tts": "ظَاء", "nonConn": false, "forms": ["ظ", "ظـ", "ـظـ", "ـظ"], "strokes": [[[30, 60], [58, 42], [78, 54], [62, 62], [24, 62]], [[46, 20], [46, 56]], [[66, 30], [67, 31]]]}, {"audioId": "ar_l_18", "char": "ع", "name": "عَيْن", "sound": "ʿ", "tts": "عَيْن", "nonConn": false, "forms": ["ع", "عـ", "ـعـ", "ـع"], "strokes": [[[64, 30], [44, 28], [40, 42], [64, 46], [36, 60], [42, 78], [72, 76]]]}, {"audioId": "ar_l_19", "char": "غ", "name": "غَيْن", "sound": "gh", "tts": "غَيْن", "nonConn": false, "forms": ["غ", "غـ", "ـغـ", "ـغ"], "strokes": [[[64, 30], [44, 28], [40, 42], [64, 46], [36, 60], [42, 78], [72, 76]], [[52, 18], [53, 19]]]}, {"audioId": "ar_l_20", "char": "ف", "name": "فَاء", "sound": "f", "tts": "فَاء", "nonConn": false, "forms": ["ف", "فـ", "ـفـ", "ـف"], "strokes": [[[72, 42], [62, 34], [58, 46], [72, 48], [68, 64], [42, 66], [20, 60], [20, 48]], [[64, 22], [65, 23]]]}, {"audioId": "ar_l_21", "char": "ق", "name": "قَاف", "sound": "q", "tts": "قَاف", "nonConn": false, "forms": ["ق", "قـ", "ـقـ", "ـق"], "strokes": [[[68, 38], [56, 32], [54, 44], [68, 46], [64, 68], [42, 76], [24, 66], [26, 50]], [[54, 20], [55, 21]], [[66, 20], [67, 21]]]}, {"audioId": "ar_l_22", "char": "ك", "name": "كَاف", "sound": "k", "tts": "كَاف", "nonConn": false, "forms": ["ك", "كـ", "ـكـ", "ـك"], "strokes": [[[72, 24], [72, 64], [42, 66], [20, 60], [20, 48]], [[54, 36], [42, 44], [52, 48], [42, 54]]]}, {"audioId": "ar_l_23", "char": "ل", "name": "لَام", "sound": "l", "tts": "لَام", "nonConn": false, "forms": ["ل", "لـ", "ـلـ", "ـل"], "strokes": [[[66, 20], [66, 66], [52, 78], [32, 74], [26, 56]]]}, {"audioId": "ar_l_24", "char": "م", "name": "مِيم", "sound": "m", "tts": "مِيم", "nonConn": false, "forms": ["م", "مـ", "ـمـ", "ـم"], "strokes": [[[66, 46], [54, 36], [46, 48], [64, 52], [38, 52], [34, 80]]]}, {"audioId": "ar_l_25", "char": "ن", "name": "نُون", "sound": "n", "tts": "نُون", "nonConn": false, "forms": ["ن", "نـ", "ـنـ", "ـن"], "strokes": [[[74, 42], [70, 68], [50, 76], [30, 68], [26, 44]], [[50, 44], [51, 45]]]}, {"audioId": "ar_l_26", "char": "ه", "name": "هَاء", "sound": "h", "tts": "هَاء", "nonConn": false, "forms": ["ه", "هـ", "ـهـ", "ـه"], "strokes": [[[50, 32], [68, 48], [50, 68], [32, 48], [50, 32]]]}, {"audioId": "ar_l_27", "char": "و", "name": "وَاو", "sound": "w / ū", "tts": "وَاو", "nonConn": true, "forms": ["و", "و", "ـو", "ـو"], "strokes": [[[62, 40], [50, 34], [46, 46], [62, 48], [54, 68], [32, 76]]]}, {"audioId": "ar_l_28", "char": "ي", "name": "يَاء", "sound": "y / ī", "tts": "يَاء", "nonConn": false, "forms": ["ي", "يـ", "ـيـ", "ـي"], "strokes": [[[66, 34], [46, 36], [42, 48], [64, 54], [62, 72], [38, 78], [22, 66], [26, 50]], [[42, 86], [43, 87]], [[54, 86], [55, 87]]]}], "words": [{"audioId": "ar_w_01", "unit": 0, "text": "السَّلَامُ عَلَيْكُمْ", "tr": "As-salāmu ʿalaykum", "mean": {"en": "Peace be upon you", "de": "Friede sei mit dir", "tr": "Selamün aleyküm"}}, {"audioId": "ar_w_02", "unit": 0, "text": "مَرْحَبًا", "tr": "Marḥaban", "mean": {"en": "Hello / Welcome", "de": "Hallo / Willkommen", "tr": "Merhaba"}}, {"audioId": "ar_w_03", "unit": 0, "text": "صَبَاحُ الْخَيْرِ", "tr": "Ṣabāḥu l-khayr", "mean": {"en": "Good morning", "de": "Guten Morgen", "tr": "Günaydın"}}, {"audioId": "ar_w_04", "unit": 0, "text": "مَعَ السَّلَامَةِ", "tr": "Maʿa s-salāmah", "mean": {"en": "Goodbye", "de": "Auf Wiedersehen", "tr": "Hoşça kal"}}, {"audioId": "ar_w_05", "unit": 0, "text": "شُكْرًا", "tr": "Shukran", "mean": {"en": "Thank you", "de": "Danke", "tr": "Teşekkürler"}}, {"audioId": "ar_w_06", "unit": 0, "text": "عَفْوًا", "tr": "ʿAfwan", "mean": {"en": "You're welcome / Sorry", "de": "Bitte / Entschuldigung", "tr": "Rica ederim"}}, {"audioId": "ar_w_07", "unit": 0, "text": "نَعَمْ", "tr": "Naʿam", "mean": {"en": "Yes", "de": "Ja", "tr": "Evet"}}, {"audioId": "ar_w_08", "unit": 0, "text": "لَا", "tr": "Lā", "mean": {"en": "No", "de": "Nein", "tr": "Hayır"}}, {"audioId": "ar_w_09", "unit": 1, "text": "مَاءٌ", "tr": "Māʾun", "mean": {"en": "Water", "de": "Wasser", "tr": "Su"}}, {"audioId": "ar_w_10", "unit": 1, "text": "أَبٌ", "tr": "Abun", "mean": {"en": "Father", "de": "Vater", "tr": "Baba"}}, {"audioId": "ar_w_11", "unit": 1, "text": "أُمٌّ", "tr": "Ummun", "mean": {"en": "Mother", "de": "Mutter", "tr": "Anne"}}, {"audioId": "ar_w_12", "unit": 1, "text": "أَخٌ", "tr": "Akhun", "mean": {"en": "Brother", "de": "Bruder", "tr": "Erkek kardeş"}}, {"audioId": "ar_w_13", "unit": 1, "text": "أُخْتٌ", "tr": "Ukhtun", "mean": {"en": "Sister", "de": "Schwester", "tr": "Kız kardeş"}}, {"audioId": "ar_w_14", "unit": 1, "text": "صَدِيقٌ", "tr": "Ṣadīqun", "mean": {"en": "Friend", "de": "Freund", "tr": "Arkadaş"}}, {"audioId": "ar_w_15", "unit": 1, "text": "بَيْتٌ", "tr": "Baytun", "mean": {"en": "House", "de": "Haus", "tr": "Ev"}}, {"audioId": "ar_w_16", "unit": 1, "text": "كِتَابٌ", "tr": "Kitābun", "mean": {"en": "Book", "de": "Buch", "tr": "Kitap"}}, {"audioId": "ar_w_17", "unit": 2, "text": "خُبْزٌ", "tr": "Khubzun", "mean": {"en": "Bread", "de": "Brot", "tr": "Ekmek"}}, {"audioId": "ar_w_18", "unit": 2, "text": "شَايٌ", "tr": "Shāyun", "mean": {"en": "Tea", "de": "Tee", "tr": "Çay"}}, {"audioId": "ar_w_19", "unit": 2, "text": "قَهْوَةٌ", "tr": "Qahwatun", "mean": {"en": "Coffee", "de": "Kaffee", "tr": "Kahve"}}, {"audioId": "ar_w_20", "unit": 2, "text": "حَلِيبٌ", "tr": "Ḥalībun", "mean": {"en": "Milk", "de": "Milch", "tr": "Süt"}}, {"audioId": "ar_w_21", "unit": 2, "text": "تُفَّاحَةٌ", "tr": "Tuffāḥatun", "mean": {"en": "Apple", "de": "Apfel", "tr": "Elma"}}, {"audioId": "ar_w_22", "unit": 2, "text": "أُرْزٌ", "tr": "Urzun", "mean": {"en": "Rice", "de": "Reis", "tr": "Pirinç"}}, {"audioId": "ar_w_23", "unit": 2, "text": "لَذِيذٌ", "tr": "Ladhīdhun", "mean": {"en": "Delicious", "de": "Lecker", "tr": "Lezzetli"}}, {"audioId": "ar_w_24", "unit": 2, "text": "مِنْ فَضْلِكَ", "tr": "Min faḍlika", "mean": {"en": "Please", "de": "Bitte", "tr": "Lütfen"}}, {"audioId": "ar_w_25", "unit": 3, "text": "وَاحِدٌ", "tr": "Wāḥidun", "mean": {"en": "One", "de": "Eins", "tr": "Bir"}}, {"audioId": "ar_w_26", "unit": 3, "text": "اِثْنَانِ", "tr": "Ithnāni", "mean": {"en": "Two", "de": "Zwei", "tr": "İki"}}, {"audioId": "ar_w_27", "unit": 3, "text": "ثَلَاثَةٌ", "tr": "Thalāthatun", "mean": {"en": "Three", "de": "Drei", "tr": "Üç"}}, {"audioId": "ar_w_28", "unit": 3, "text": "أَرْبَعَةٌ", "tr": "Arbaʿatun", "mean": {"en": "Four", "de": "Vier", "tr": "Dört"}}, {"audioId": "ar_w_29", "unit": 3, "text": "خَمْسَةٌ", "tr": "Khamsatun", "mean": {"en": "Five", "de": "Fünf", "tr": "Beş"}}, {"audioId": "ar_w_30", "unit": 3, "text": "أَنَا بِخَيْرٍ", "tr": "Anā bi-khayr", "mean": {"en": "I am fine", "de": "Mir geht es gut", "tr": "İyiyim"}}, {"audioId": "ar_w_31", "unit": 3, "text": "كَيْفَ حَالُكَ؟", "tr": "Kayfa ḥāluka?", "mean": {"en": "How are you?", "de": "Wie geht es dir?", "tr": "Nasılsın?"}}, {"audioId": "ar_w_32", "unit": 3, "text": "اِسْمِي سَلْمَانُ", "tr": "Ismī Salmān", "mean": {"en": "My name is Salman", "de": "Ich heiße Salman", "tr": "Benim adım Salman"}}], "dialogues": [{"id": "ar_dlg_1", "icon": "☕", "title": {"en": "At an Arabic Café", "de": "In einem arabischen Café", "tr": "Bir Arap Kafesinde"}, "lines": [{"audioId": "ar_d_1_1", "speaker": "A", "name": "سَلْمَان", "text": "السَّلَامُ عَلَيْكُمْ! قَهْوَةً وَمَاءً مِنْ فَضْلِكَ.", "tr": "As-salāmu ʿalaykum! Qahwatan wa māʾan min faḍlika.", "mean": {"en": "Peace be upon you! A coffee and water, please.", "de": "Friede sei mit dir! Einen Kaffee und Wasser, bitte.", "tr": "Selamün aleyküm! Bir kahve ve su lütfen."}}, {"audioId": "ar_d_1_2", "speaker": "B", "name": "عُمَر", "text": "وَعَلَيْكُمُ السَّلَامُ! هَلْ تُرِيدُ شَايًا أَيْضًا؟", "tr": "Wa ʿalaykumu s-salām! Hal turīdu shāyan ayḍan?", "mean": {"en": "And peace upon you! Do you want tea as well?", "de": "Und Friede mit dir! Möchtest du auch Tee?", "tr": "Ve aleyküm selam! Çay da ister misin?"}}, {"audioId": "ar_d_1_3", "speaker": "A", "name": "سَلْمَان", "text": "لَا، شُكْرًا. الْقَهْوَةُ لَذِيذَةٌ جِدًّا!", "tr": "Lā, shukran. Al-qahwatu ladhīdhatun jiddan!", "mean": {"en": "No, thank you. The coffee is very delicious!", "de": "Nein, danke. Der Kaffee ist sehr lecker!", "tr": "Hayır, teşekkürler. Kahve çok lezzetli!"}}, {"audioId": "ar_d_1_4", "speaker": "B", "name": "عُمَر", "text": "عَفْوًا! بِالصِّحَّةِ وَالْعَافِيَةِ.", "tr": "ʿAfwan! Bi-ṣ-ṣiḥḥati wa l-ʿāfiyah.", "mean": {"en": "You're welcome! Enjoy your drink.", "de": "Bitte schön! Wohl bekomm's.", "tr": "Rica ederim! Afiyet olsun."}}]}, {"id": "ar_dlg_2", "icon": "👋", "title": {"en": "Meeting a New Friend", "de": "Einen neuen Freund treffen", "tr": "Yeni Bir Arkadaşla Tanışma"}, "lines": [{"audioId": "ar_d_2_1", "speaker": "A", "name": "سَلْمَان", "text": "صَبَاحُ الْخَيْرِ! كَيْفَ حَالُكَ؟", "tr": "Ṣabāḥu l-khayr! Kayfa ḥāluka?", "mean": {"en": "Good morning! How are you?", "de": "Guten Morgen! Wie geht es dir?", "tr": "Günaydın! Nasılsın?"}}, {"audioId": "ar_d_2_2", "speaker": "B", "name": "لَيْلَى", "text": "أَنَا بِخَيْرٍ، شُكْرًا! مَا اسْمُكَ؟", "tr": "Anā bi-khayr, shukran! Mā smuka?", "mean": {"en": "I am fine, thank you! What is your name?", "de": "Mir geht es gut, danke! Wie heißt du?", "tr": "İyiyim, teşekkürler! Adın ne?"}}, {"audioId": "ar_d_2_3", "speaker": "A", "name": "سَلْمَان", "text": "اِسْمِي سَلْمَانُ. تَشَرَّفْنَا!", "tr": "Ismī Salmān. Tasharrafnā!", "mean": {"en": "My name is Salman. Nice to meet you!", "de": "Ich heiße Salman. Freut mich!", "tr": "Benim adım Salman. Tanıştığıma memnun oldum!"}}, {"audioId": "ar_d_2_4", "speaker": "B", "name": "لَيْلَى", "text": "مَعَ السَّلَامَةِ يَا صَدِيقِي!", "tr": "Maʿa s-salāmati yā ṣadīqī!", "mean": {"en": "Goodbye, my friend!", "de": "Auf Wiedersehen, mein Freund!", "tr": "Hoşça kal arkadaşım!"}}]}, {"id": "ar_dlg_3", "icon": "🏡", "title": {"en": "At Home with Family", "de": "Zu Hause bei der Familie", "tr": "Evde Aileyle"}, "lines": [{"audioId": "ar_d_3_1", "speaker": "A", "name": "الأُمّ", "text": "مَرْحَبًا يَا سَلْمَانُ! أَيْنَ أَبُوكَ وَأُخْتُكَ؟", "tr": "Marḥaban yā Salmān! Ayna abūka wa ukhtuka?", "mean": {"en": "Hello Salman! Where are your father and sister?", "de": "Hallo Salman! Wo sind dein Vater und deine Schwester?", "tr": "Merhaba Salman! Baban ve kız kardeşin nerede?"}}, {"audioId": "ar_d_3_2", "speaker": "B", "name": "سَلْمَان", "text": "هُمَا فِي الْبَيْتِ يَقْرَآنِ كِتَابًا.", "tr": "Humā fī l-bayti yaqraʾāni kitāban.", "mean": {"en": "They are at home reading a book.", "de": "Sie sind zu Hause und lesen ein Buch.", "tr": "Evdeler ve kitap okuyorlar."}}, {"audioId": "ar_d_3_3", "speaker": "A", "name": "الأُمّ", "text": "الْخُبْزُ وَالْحَلِيبُ عَلَى الطَّاوِلَةِ.", "tr": "Al-khubzu wa l-ḥalību ʿalā ṭ-ṭāwilah.", "mean": {"en": "The bread and milk are on the table.", "de": "Das Brot und die Milch sind auf dem Tisch.", "tr": "Ekmek ve süt masanın üzerinde."}}, {"audioId": "ar_d_3_4", "speaker": "B", "name": "سَلْمَان", "text": "شُكْرًا يَا أُمِّي!", "tr": "Shukran yā ummī!", "mean": {"en": "Thank you, my mother!", "de": "Danke, meine Mutter!", "tr": "Teşekkürler anneciğim!"}}]}]}};
 
 const I18N = {
@@ -438,7 +473,13 @@ const I18N = {
     daily_goal: "Daily XP Goal", reset_progress: "Reset Progress",
     ios_install_title: "Install Salman on iPhone / iPad",
     ios_install_steps: "1. Tap the Share button (⬆️) in Safari.<br>2. Scroll down and tap <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b> — Salman now works like a native offline app!",
-    desktop_install_hint: "Install Salman directly from your browser address bar (Install icon ⊕) or Chrome Menu → Save and share → Install page as app."
+    desktop_install_hint: "Install Salman directly from your browser address bar (Install icon ⊕) or Chrome Menu → Save and share → Install page as app.",
+    update_ready: "New version is ready", update_now: "Update",
+    check_update: "Check for Updates", checking_update: "Checking...",
+    up_to_date: "You are on the latest version ✓",
+    update_found_msg: "New version ready! Tap Update at the top.",
+    update_offline: "Connect to the internet to check for updates.",
+    version_lbl: "App Version"
   },
   de: {
     tagline: "Persisch & Arabisch Offline-PWA",
@@ -468,7 +509,13 @@ const I18N = {
     daily_goal: "Tagesziel (XP)", reset_progress: "Fortschritt zurücksetzen",
     ios_install_title: "Salman auf iPhone / iPad installieren",
     ios_install_steps: "1. Tippe in Safari auf <b>Teilen (⬆️)</b>.<br>2. Wähle <b>Zum Home-Bildschirm</b>.<br>3. Tippe auf <b>Hinzufügen</b> — fertig!",
-    desktop_install_hint: "Installiere Salman direkt über das Installationssymbol (⊕) in der Adressleiste von Chrome/Edge."
+    desktop_install_hint: "Installiere Salman direkt über das Installationssymbol (⊕) in der Adressleiste von Chrome/Edge.",
+    update_ready: "Neue Version verfügbar", update_now: "Aktualisieren",
+    check_update: "Nach Updates suchen", checking_update: "Wird geprüft...",
+    up_to_date: "Bereits auf dem neuesten Stand ✓",
+    update_found_msg: "Neue Version bereit! Oben auf Aktualisieren tippen.",
+    update_offline: "Bitte online gehen, um nach Updates zu suchen.",
+    version_lbl: "App-Version"
   },
   tr: {
     tagline: "Farsça & Arapça Çevrimdışı PWA",
@@ -498,7 +545,13 @@ const I18N = {
     daily_goal: "Günlük XP Hedefi", reset_progress: "İlerlemeyi Sıfırla",
     ios_install_title: "iPhone / iPad'e Salman Kurulumu",
     ios_install_steps: "1. Safari'de <b>Paylaş (⬆️)</b> simgesine dokun.<br>2. <b>Ana Ekrana Ekle</b> seçeneğine dokun.<br>3. <b>Ekle</b>'ye bas — artık çevrimdışı uygulama hazır!",
-    desktop_install_hint: "Chrome/Edge adres çubuğundaki Kur (⊕) simgesinden tek tıkla kurabilirsin."
+    desktop_install_hint: "Chrome/Edge adres çubuğundaki Kur (⊕) simgesinden tek tıkla kurabilirsin.",
+    update_ready: "Yeni sürüm hazır", update_now: "Güncelle",
+    check_update: "Güncellemeleri Kontrol Et", checking_update: "Kontrol ediliyor...",
+    up_to_date: "En güncel sürümü kullanıyorsunuz ✓",
+    update_found_msg: "Yeni sürüm hazır! Yukarıdaki Güncelle'ye dokunun.",
+    update_offline: "Güncelleme kontrolü için internete bağlanın.",
+    version_lbl: "Uygulama Sürümü"
   }
 };
 
@@ -684,29 +737,7 @@ function fireConfetti() {
 
 /* ---------- Salman Mascot SVG ---------- */
 function mascotSVG(size = 44) {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
-    <defs>
-      <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#115e59"/><stop offset="100%" stop-color="#062f35"/></linearGradient>
-      <linearGradient id="goldB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
-    </defs>
-    <rect width="100" height="100" rx="22" fill="url(#sg)"/>
-    <circle cx="50" cy="50" r="43" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-opacity=".35"/>
-    <polygon points="50,12 51.8,16.2 56,16.2 52.6,18.8 53.9,23 50,20.4 46.1,23 47.4,18.8 44,16.2 48.2,16.2" fill="url(#goldB)"/>
-    <path d="M10,33 Q30,29 50,36 Q70,29 90,33 L92,77 Q70,73 50,80 Q30,73 8,77 Z" fill="#78350f" stroke="url(#goldB)" stroke-width="1.6"/>
-    <path d="M13,29 Q32,25 50,33 L50,75 Q32,68 12,72 Z" fill="#fffdf5" stroke="#d4b475" stroke-width="1"/>
-    <path d="M87,29 Q68,25 50,33 L50,75 Q68,68 88,72 Z" fill="#fffdf5" stroke="#d4b475" stroke-width="1"/>
-    <path d="M17,33 Q32,30 46,36 L46,70 Q32,65 16,68 Z" fill="none" stroke="#0d9488" stroke-width="1.2" opacity=".8"/>
-    <path d="M83,33 Q68,30 54,36 L54,70 Q68,65 84,68 Z" fill="none" stroke="#d97706" stroke-width="1.2" opacity=".85"/>
-    <text x="31" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#0e4f66" font-family="Tahoma,serif">حافظ</text>
-    <text x="69" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46" font-family="Tahoma,serif">القرآن</text>
-    <line x1="22" y1="54" x2="40" y2="54" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="60" y1="54" x2="78" y2="54" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="20" y1="60" x2="29" y2="60" stroke="#0e4f66" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/>
-    <line x1="33" y1="60" x2="42" y2="60" stroke="#0e4f66" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/>
-    <line x1="59" y1="60" x2="79" y2="60" stroke="#065f46" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/>
-    <line x1="61" y1="65" x2="77" y2="65" stroke="#065f46" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M48,75 L52,75 L52,87 L50,84 L48,87 Z" fill="url(#goldB)"/>
-  </svg>`;
+  return `<img src="./icons/icon-192.png" width="${size}" height="${size}" alt="Salman" style="width:${size}px;height:${size}px;border-radius:22%;display:block;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.22);flex-shrink:0;" />`;
 }
 
 /* ---------- Direct One-Click PWA Install ---------- */
@@ -1696,8 +1727,14 @@ function renderProfile() {
             ${[30, 50, 100].map(g => `<option value="${g}" ${state.dailyGoal===g?"selected":""}>${g} XP</option>`).join("")}
           </select>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;padding-top:4px;border-top:1px dashed var(--border);">
+          <span>🏷️ ${t("version_lbl")}</span>
+          <span style="font-family:monospace;font-size:13px;padding:3px 9px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);">${APP_VERSION}</span>
+        </div>
+        <div id="updateStatusText" class="update-status-msg">${lastUpdateStatusMsg}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:2px;">
           <button class="btn-3d btn-sm" onclick="triggerDirectInstall()">📲 ${t("install_app")}</button>
+          <button class="btn-3d gold btn-sm" id="manualUpdateBtn" onclick="checkForUpdates(true)">🔄 ${t("check_update")}</button>
           <button class="btn-3d ghost btn-sm" onclick="playAudio(curData().words[0].audioId, curData().words[0].text, state.targetLang, false, this)">🔊 ${t("test_voice")}</button>
           <button class="btn-3d rose btn-sm" onclick="if(confirm('Reset all progress?')){localStorage.removeItem('${STORAGE_KEY}');location.reload();}">🗑️ ${t("reset_progress")}</button>
         </div>
@@ -1732,6 +1769,12 @@ function renderHeader() {
     `;
   }
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  const ubTxt = document.getElementById("updateBannerText");
+  const ubBtn = document.getElementById("applyUpdateBtn");
+  const vSide = document.getElementById("versionBadgeSide");
+  if (ubTxt) ubTxt.textContent = t("update_ready") + (pendingRemoteVersion ? ` (${pendingRemoteVersion})` : "");
+  if (ubBtn && !ubBtn.disabled) ubBtn.textContent = t("update_now");
+  if (vSide) vSide.textContent = `${t("version_lbl")}: ${APP_VERSION}`;
 }
 
 function renderAll() {
@@ -1765,9 +1808,164 @@ document.getElementById("toggleTranslitBtn").onclick = () => {
 };
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
+/* ---------- Auto-Update Engine (Background + Sleek Banner + Manual Check) ---------- */
+let swRegistration = null;
+let swRefreshing = false;
+let pendingRemoteVersion = "";
+let lastUpdateStatusMsg = "";
+let lastAutoCheckTs = 0;
+
+function showUpdateBanner(remoteVer = "") {
+  if (remoteVer) pendingRemoteVersion = remoteVer;
+  const banner = document.getElementById("updateBanner");
+  const txt = document.getElementById("updateBannerText");
+  const btn = document.getElementById("applyUpdateBtn");
+  if (txt) txt.textContent = t("update_ready") + (pendingRemoteVersion ? ` (${pendingRemoteVersion})` : "");
+  if (btn) { btn.textContent = t("update_now"); btn.disabled = false; }
+  if (banner) banner.classList.remove("hidden");
+  setUpdateStatus(t("update_found_msg"));
+}
+
+function dismissUpdateBanner() {
+  const banner = document.getElementById("updateBanner");
+  if (banner) banner.classList.add("hidden");
+}
+
+function setUpdateStatus(msg) {
+  lastUpdateStatusMsg = msg;
+  const el = document.getElementById("updateStatusText");
+  if (el) el.textContent = msg;
+}
+
+async function applyAppUpdate() {
+  const btn = document.getElementById("applyUpdateBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ ..."; }
+  sfxCorrect();
+
+  try {
+    if (swRegistration && swRegistration.waiting) {
+      swRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
+      // Fallback reload if controllerchange takes too long on older Safari
+      setTimeout(() => { if (!swRefreshing) { swRefreshing = true; window.location.reload(); } }, 2200);
+      return;
+    }
+    if (swRegistration) {
+      await swRegistration.update().catch(() => {});
+      if (swRegistration.waiting) {
+        swRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
+        setTimeout(() => { if (!swRefreshing) { swRefreshing = true; window.location.reload(); } }, 2200);
+        return;
+      }
+    }
+    // Fallback for iOS/edge cases where version.json updated ahead of SW lifecycle:
+    // Clear only app-shell caches (keep salman-audio-v1 MP3 cache!) and hard reload
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(k => k.startsWith("salman-app-")).map(k => caches.delete(k)));
+    }
+  } catch {}
+  window.location.reload();
+}
+
+async function checkForUpdates(manual = false) {
+  if (!navigator.onLine) {
+    if (manual) { sfxWrong(); setUpdateStatus("⚠️ " + t("update_offline")); }
+    return;
+  }
+  const now = Date.now();
+  if (!manual && now - lastAutoCheckTs < 60000) return;
+  lastAutoCheckTs = now;
+
+  const mBtn = document.getElementById("manualUpdateBtn");
+  if (manual) {
+    setUpdateStatus("⏳ " + t("checking_update"));
+    if (mBtn) mBtn.disabled = true;
+  }
+
+  let updateDetected = false;
+  let remoteVer = "";
+
+  try {
+    // 1. Trigger native Service Worker byte-for-byte check
+    if (swRegistration) {
+      await swRegistration.update().catch(() => {});
+      if (swRegistration.waiting) {
+        updateDetected = true;
+      } else if (swRegistration.installing) {
+        await new Promise((resolve) => {
+          const w = swRegistration.installing;
+          const timer = setTimeout(resolve, 6000);
+          w.addEventListener("statechange", () => {
+            if (w.state === "installed" || w.state === "redundant") {
+              clearTimeout(timer);
+              resolve();
+            }
+          });
+        });
+        if (swRegistration.waiting) updateDetected = true;
+      }
+    }
+
+    // 2. Cross-check uncached version.json (great for iOS & instant version label)
+    const resp = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data && data.version && !data.offline && data.version !== APP_VERSION) {
+        remoteVer = data.version;
+        updateDetected = true;
+      }
+    }
+  } catch {}
+
+  if (mBtn) mBtn.disabled = false;
+
+  if (updateDetected) {
+    showUpdateBanner(remoteVer);
+    if (manual) sfxCorrect();
+  } else if (manual) {
+    sfxCorrect();
+    setUpdateStatus(`✅ ${t("up_to_date")} (${APP_VERSION})`);
+  }
+}
+
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!swRefreshing) {
+      swRefreshing = true;
+      window.location.reload();
+    }
+  });
+
+  window.addEventListener("load", async () => {
+    try {
+      const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+      swRegistration = reg;
+
+      // If an update finished downloading previously and is already waiting
+      if (reg.waiting && navigator.serviceWorker.controller) {
+        showUpdateBanner();
+      }
+
+      // Listen for new updates downloaded in the background
+      reg.addEventListener("updatefound", () => {
+        const newWorker = reg.installing;
+        if (!newWorker) return;
+        newWorker.addEventListener("statechange", () => {
+          if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+            showUpdateBanner();
+          }
+        });
+      });
+
+      // Background check shortly after boot, whenever app returns to foreground, and every 30 min
+      setTimeout(() => checkForUpdates(false), 3500);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && navigator.onLine) checkForUpdates(false);
+      });
+      setInterval(() => {
+        if (navigator.onLine) checkForUpdates(false);
+      }, 30 * 60 * 1000);
+    } catch {}
   });
 }
 
